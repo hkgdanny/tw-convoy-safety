@@ -71,16 +71,31 @@ export class AppController {
   private relativeTimeTimer: number | null = null;
 
   constructor(private readonly root: HTMLElement) {
-    this.pttPlayer = new PttAudioPlayer((playingClip) => {
-      const banner = this.root.querySelector<HTMLElement>("#ptt-playing-banner");
-      if (!banner) return;
-      if (playingClip) {
-        banner.textContent = `🎙️ ${playingClip.nickname} 對講中...（${Math.max(1, Math.round(playingClip.durationMs / 1000))}秒）`;
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
+    this.pttPlayer = new PttAudioPlayer(
+      (playingClip) => {
+        const banner = this.root.querySelector<HTMLElement>("#ptt-playing-banner");
+        if (!banner) return;
+        if (playingClip) {
+          banner.textContent = `🎙️ ${playingClip.nickname} 對講中...（${Math.max(1, Math.round(playingClip.durationMs / 1000))}秒）`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      },
+      undefined,
+      (blockedClip) => {
+        const banner = this.root.querySelector<HTMLElement>("#ptt-playing-banner");
+        if (banner) {
+          banner.textContent = `🔊 收到 ${blockedClip.nickname} 語音（點此解鎖並播放）`;
+          banner.classList.remove("hidden");
+          banner.style.cursor = "pointer";
+          banner.onclick = () => {
+            banner.onclick = null;
+            this.pttPlayer.replayLastBlocked();
+          };
+        }
       }
-    });
+    );
 
     this.convoyClient = new ConvoyClient(resolveWsUrl(), {
       onConnectionChange: (state, detail) => {
@@ -105,6 +120,14 @@ export class AppController {
       onVoiceClip: (clip) => {
         if (this.pttPlayer.isReceiveEnabled()) {
           this.pttPlayer.enqueue(clip);
+        }
+      },
+      onVoiceClipAck: (ack) => {
+        const sec = Math.max(1, Math.round(ack.durationMs / 1000));
+        if (ack.deliveredTo > 0) {
+          this.showToast(`🎙️ 已傳送對講語音給 ${ack.deliveredTo} 位隊友（${sec} 秒）`);
+        } else {
+          this.showToast(`🎙️ 語音已送出（${sec} 秒），但目前沒有其他隊友在線`);
         }
       },
       onRoomExpired: (roomCode) => {
@@ -418,7 +441,8 @@ export class AppController {
     btn.textContent = "✅ 駕駛提醒運作中（點擊停止）";
     btn.classList.add("active");
 
-    // 1. Unlock mobile voice playback inside click gesture
+    // 1. Unlock mobile voice & PTT audio playback inside click gesture
+    this.pttPlayer.unlockAudio();
     const voiceRes = this.voice.unlockWithTestPhrase();
     // 2. Request Screen Wake Lock API (with fallback notice if unsupported)
     const wakeRes = await this.wakeLock.request();
@@ -591,6 +615,7 @@ export class AppController {
       this.showToast("請先勾選明確同意分享即時位置");
       return;
     }
+    this.pttPlayer.unlockAudio();
     this.throttle.reset();
     this.convoyClient.joinOrCreateRoom(roomCode, nickname, true);
     this.setDrawerOpen(false);
@@ -656,47 +681,64 @@ export class AppController {
   }
 
   private bindPttButton(btn: HTMLElement): void {
-    const startTalk = (ev: Event) => {
+    let activePointerId: number | null = null;
+
+    const startTalk = (ev: PointerEvent) => {
       ev.preventDefault();
+      this.pttPlayer.unlockAudio();
       if (!this.currentRoom) {
         this.setDrawerOpen(true);
         this.showToast("🎙️ 請先輸入暱稱並按「一鍵加入露營車隊」，即可按住對講！");
         return;
       }
       if (this.pttRecorder.isRecording()) return;
+      activePointerId = ev.pointerId;
+      try {
+        btn.setPointerCapture?.(ev.pointerId);
+      } catch {
+        // ignore pointer capture unsupported
+      }
       this.setPttVisualRecording(true);
       void this.pttRecorder
         .start((autoClip) => {
+          activePointerId = null;
           this.setPttVisualRecording(false);
           if (autoClip) {
             this.convoyClient.sendVoiceClip(autoClip.mimeType, autoClip.audioBase64, autoClip.durationMs);
-            this.showToast(`🎙️ 已傳送對講語音（${Math.round(autoClip.durationMs / 1000)} 秒）`);
           }
         })
         .catch((err) => {
+          activePointerId = null;
           this.setPttVisualRecording(false);
           this.showToast(`⚠️ 無法啟用麥克風：${err instanceof Error ? err.message : String(err)}`);
         });
     };
 
-    const stopTalk = (ev: Event) => {
+    const stopTalk = (ev: PointerEvent) => {
+      if (activePointerId !== null && ev.pointerId !== activePointerId) return;
       ev.preventDefault();
+      activePointerId = null;
+      try {
+        if (btn.hasPointerCapture?.(ev.pointerId)) {
+          btn.releasePointerCapture(ev.pointerId);
+        }
+      } catch {
+        // ignore
+      }
       if (!this.pttRecorder.isRecording()) return;
       this.setPttVisualRecording(false);
       void this.pttRecorder.stop().then((clip) => {
         if (!clip) {
-          this.showToast("🎙️ 按住時間過短（需至少 0.4 秒），已取消傳送");
+          this.showToast("🎙️ 按住時間過短（需至少 0.35 秒），已取消傳送");
           return;
         }
         this.convoyClient.sendVoiceClip(clip.mimeType, clip.audioBase64, clip.durationMs);
-        this.showToast(`🎙️ 已傳送對講語音（${Math.max(1, Math.round(clip.durationMs / 1000))} 秒）`);
       });
     };
 
     btn.addEventListener("pointerdown", startTalk);
     btn.addEventListener("pointerup", stopTalk);
     btn.addEventListener("pointercancel", stopTalk);
-    btn.addEventListener("pointerleave", stopTalk);
     btn.addEventListener("contextmenu", (e) => e.preventDefault());
   }
 

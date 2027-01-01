@@ -151,6 +151,12 @@ export type ServerMessage =
       at: number;
     }
   | {
+      type: "voice_clip_ack";
+      roomCode: string;
+      deliveredTo: number;
+      durationMs: number;
+    }
+  | {
       type: "room_expired";
       roomCode: string;
     }

@@ -15,11 +15,20 @@ interface SocketSession {
   lastVoiceClipAt: number;
 }
 
-const ALLOWED_VOICE_MIME_PREFIXES = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"];
-const MAX_VOICE_BASE64_CHARS = 160_000; // ~120 KB raw compressed audio (~15s max)
-const MIN_VOICE_DURATION_MS = 300;
-const MAX_VOICE_DURATION_MS = 16_000;
-const VOICE_COOLDOWN_MS = 1200;
+const ALLOWED_VOICE_MIME_PREFIXES = [
+  "audio/mp4",
+  "audio/aac",
+  "audio/x-m4a",
+  "audio/webm",
+  "audio/ogg",
+  "audio/mpeg",
+  "audio/wav",
+  "video/mp4",
+];
+const MAX_VOICE_BASE64_CHARS = 800_000; // ~600 KB raw compressed audio (covers iPhone AAC up to 15s)
+const MIN_VOICE_DURATION_MS = 250;
+const MAX_VOICE_DURATION_MS = 18_000;
+const VOICE_COOLDOWN_MS = 800;
 
 export function isValidVoiceMimeType(mimeType: string): boolean {
   const lower = mimeType.trim().toLowerCase();
@@ -81,16 +90,19 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
     }
   }
 
-  function broadcastToRoom(roomCode: string, msg: ServerMessage, excludeSession?: SocketSession): void {
+  function broadcastToRoom(roomCode: string, msg: ServerMessage, excludeSession?: SocketSession): number {
     const set = roomSockets.get(roomCode);
-    if (!set) return;
+    if (!set) return 0;
     const payload = JSON.stringify(msg);
+    let sent = 0;
     for (const s of set) {
       if (excludeSession && s === excludeSession) continue;
       if (s.ws.readyState === WebSocket.OPEN) {
         s.ws.send(payload);
+        sent += 1;
       }
     }
+    return sent;
   }
 
   function expireRoomSockets(roomCode: string): void {
@@ -127,7 +139,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
     res.end(JSON.stringify({ error: "Not Found" }));
   });
 
-  const wss = new WebSocketServer({ server: httpServer, maxPayload: 192 * 1024 });
+  const wss = new WebSocketServer({ server: httpServer, maxPayload: 1024 * 1024 });
 
   wss.on("connection", (ws, req) => {
     const forwardedFor = req.headers["x-forwarded-for"];
@@ -407,7 +419,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
           }
           session.lastVoiceClipAt = now;
           // Pure pass-through relay to peers in the same room ONLY (never stored in memory or disk)
-          broadcastToRoom(
+          const deliveredTo = broadcastToRoom(
             session.roomCode,
             {
               type: "voice_clip_broadcast",
@@ -420,6 +432,15 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
               at: now,
             },
             session
+          );
+          sendJson(ws, {
+            type: "voice_clip_ack",
+            roomCode: session.roomCode,
+            deliveredTo,
+            durationMs,
+          });
+          console.log(
+            `[tw-convoy-server] ptt_relay mime=${mimeType} b64len=${audioBase64.length} durationMs=${durationMs} deliveredTo=${deliveredTo}`
           );
           return;
         }

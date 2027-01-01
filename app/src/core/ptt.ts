@@ -12,14 +12,19 @@ export interface IncomingVoiceClip {
   at: number;
 }
 
-export const PTT_MIN_DURATION_MS = 400;
+export const PTT_MIN_DURATION_MS = 350;
 export const PTT_MAX_DURATION_MS = 15_000;
-export const PTT_AUDIO_BITRATE = 24_000;
+export const PTT_AUDIO_BITRATE = 32_000;
 
+/**
+ * Prefer MP4/AAC FIRST because it plays natively on BOTH iPhone Safari AND Android Chrome
+ * (whereas Android WebM/Opus fails to play on iPhone Safari).
+ */
 const PREFERRED_MIME_TYPES = [
+  "audio/mp4;codecs=mp4a.40.2",
+  "audio/mp4",
   "audio/webm;codecs=opus",
   "audio/webm",
-  "audio/mp4",
   "audio/ogg;codecs=opus",
 ] as const;
 
@@ -32,7 +37,7 @@ export function selectSupportedVoiceMimeType(
       ? (m: string) => MediaRecorder.isTypeSupported(m)
       : null);
 
-  if (!checker) return "audio/webm";
+  if (!checker) return "audio/mp4";
   for (const candidate of PREFERRED_MIME_TYPES) {
     try {
       if (checker(candidate)) return candidate;
@@ -56,21 +61,26 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
-function base64ToBlob(base64: string, mimeType: string): Blob {
+function base64ToUint8Array(base64: string): Uint8Array {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
   }
-  return new Blob([bytes], { type: mimeType });
+  return bytes;
+}
+
+function base64ToBlob(base64: string, mimeType: string): Blob {
+  const bytes = base64ToUint8Array(base64);
+  return new Blob([bytes.buffer as ArrayBuffer], { type: mimeType });
 }
 
 /**
- * Push-to-Talk (PTT) microphone recorder:
- *  - Requests mic ONLY while holding the button and immediately releases tracks on release
- *    (avoids locking iPhone Bluetooth into low-quality HFP call mode while driving).
- *  - Auto-stops at 15s to keep clips tiny (~30-45 KB) and highway-friendly.
- *  - Discards accidental taps shorter than 400ms.
+ * Push-to-Talk (PTT) microphone recorder hardened for iOS Safari & Android Chrome:
+ *  - Handles release-during-permission/init cleanly via `starting` + `cancelRequested`
+ *  - Calls `recorder.start()` WITHOUT a timeslice so iOS Safari writes a valid MP4 container
+ *  - Releases microphone tracks immediately on stop so iPhone exits HFP call mode right away
+ *  - Auto-stops at 15s and discards accidental taps < 350ms
  */
 export class PttRecorder {
   private mediaStream: MediaStream | null = null;
@@ -79,38 +89,62 @@ export class PttRecorder {
   private startedAt = 0;
   private maxTimer: number | null = null;
   private active = false;
+  private starting = false;
+  private cancelRequested = false;
+  private chosenMime = "audio/mp4";
   private stopResolver: ((clip: RecordedVoiceClip | null) => void) | null = null;
 
   isRecording(): boolean {
-    return this.active;
+    return this.active || this.starting;
   }
 
   async start(onAutoStop?: (clip: RecordedVoiceClip | null) => void): Promise<void> {
-    if (this.active) return;
+    if (this.active || this.starting) return;
     if (
       typeof navigator === "undefined" ||
       !navigator.mediaDevices?.getUserMedia ||
       typeof MediaRecorder === "undefined"
     ) {
-      throw new Error("此瀏覽器不支援麥克風錄音（手機實測請確保透過 HTTPS 開啟）");
+      throw new Error("此瀏覽器不支援麥克風錄音（手機請透過 HTTPS 開啟）");
     }
 
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      },
-    });
+    this.starting = true;
+    this.cancelRequested = false;
+
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+    } catch (err) {
+      this.starting = false;
+      throw err;
+    }
+
+    // If user already released finger while waiting for mic init/permission, abort cleanly!
+    if (this.cancelRequested) {
+      this.starting = false;
+      for (const track of stream.getTracks()) track.stop();
+      if (this.stopResolver) {
+        const res = this.stopResolver;
+        this.stopResolver = null;
+        res(null);
+      }
+      return;
+    }
 
     this.mediaStream = stream;
     this.chunks = [];
-    const mimeType = selectSupportedVoiceMimeType();
+    this.chosenMime = selectSupportedVoiceMimeType();
 
     let recorder: MediaRecorder;
     try {
       recorder = new MediaRecorder(stream, {
-        mimeType,
+        mimeType: this.chosenMime,
         audioBitsPerSecond: PTT_AUDIO_BITRATE,
       });
     } catch {
@@ -119,6 +153,7 @@ export class PttRecorder {
 
     this.recorder = recorder;
     this.startedAt = Date.now();
+    this.starting = false;
     this.active = true;
 
     recorder.ondataavailable = (ev) => {
@@ -131,7 +166,8 @@ export class PttRecorder {
       void this.finalizeRecording(onAutoStop);
     };
 
-    recorder.start(250);
+    // IMPORTANT: Do NOT pass timeslice to start(); iOS Safari produces broken MP4 chunks when sliced.
+    recorder.start();
     this.maxTimer = window.setTimeout(() => {
       if (this.active) {
         void this.stop();
@@ -140,6 +176,12 @@ export class PttRecorder {
   }
 
   stop(): Promise<RecordedVoiceClip | null> {
+    if (this.starting) {
+      this.cancelRequested = true;
+      return new Promise((resolve) => {
+        this.stopResolver = resolve;
+      });
+    }
     if (!this.active || !this.recorder) {
       return Promise.resolve(null);
     }
@@ -166,7 +208,8 @@ export class PttRecorder {
 
   private async finalizeRecording(onAutoStop?: (clip: RecordedVoiceClip | null) => void): Promise<void> {
     const durationMs = Math.max(0, Date.now() - this.startedAt);
-    const mimeType = this.recorder?.mimeType || selectSupportedVoiceMimeType();
+    const rawMime = (this.recorder?.mimeType || this.chosenMime || "audio/mp4").trim();
+    const mimeType = rawMime === "" ? "audio/mp4" : rawMime;
     const chunks = this.chunks.slice();
     this.chunks = [];
     this.recorder = null;
@@ -201,6 +244,7 @@ export class PttRecorder {
 }
 
 export interface AudioLike {
+  src?: string;
   play(): Promise<void>;
   pause(): void;
   onended: (() => void) | null;
@@ -208,21 +252,77 @@ export interface AudioLike {
 }
 
 /**
- * Sequential Push-to-Talk playback queue with HARD safety priority:
- *  - Speed-camera alerts can immediately interrupt/stop incoming chatter
- *  - Users can mute convoy PTT reception while keeping speed-camera voice alerts active
+ * Sequential Push-to-Talk playback queue hardened for iOS Safari autoplay & safety priority:
+ *  - `unlockAudio()` unlocks both a shared AudioContext and a reusable <audio> element inside user tap
+ *  - Plays incoming clips via unlocked AudioContext first, falling back to the reusable <audio> element
+ *  - Calls `onPlaybackBlocked` if browser still requires a tap so no voice message is silently lost
+ *  - `interruptForSafetyAlert()` immediately stops chatter whenever a speed-camera alert fires
  */
 export class PttAudioPlayer {
   private receiveEnabled = true;
   private queue: IncomingVoiceClip[] = [];
   private currentAudio: AudioLike | null = null;
+  private currentSource: AudioBufferSourceNode | null = null;
   private currentUrl: string | null = null;
   private playing = false;
+  private audioCtx: AudioContext | null = null;
+  private sharedAudioEl: HTMLAudioElement | null = null;
+  private lastBlockedClip: IncomingVoiceClip | null = null;
 
   constructor(
     private readonly onPlayingStateChange?: (playingClip: IncomingVoiceClip | null) => void,
-    private readonly audioFactory?: (url: string) => AudioLike
+    private readonly audioFactory?: (url: string) => AudioLike,
+    private readonly onPlaybackBlocked?: (clip: IncomingVoiceClip) => void
   ) {}
+
+  /** Call inside any user tap gesture (Start Driving / Join Group / PTT press) to unlock iOS Safari audio. */
+  unlockAudio(): void {
+    if (typeof window === "undefined") return;
+    try {
+      const AudioCtxCtor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtxCtor) {
+        if (!this.audioCtx) {
+          this.audioCtx = new AudioCtxCtor();
+        }
+        if (this.audioCtx.state === "suspended") {
+          void this.audioCtx.resume();
+        }
+        // Play a 1-sample silent buffer to firmly unlock iOS WebAudio hardware
+        const buf = this.audioCtx.createBuffer(1, 1, 22050);
+        const src = this.audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(this.audioCtx.destination);
+        src.start(0);
+      }
+    } catch {
+      // ignore AudioContext unlock failure
+    }
+
+    try {
+      if (!this.sharedAudioEl && typeof Audio !== "undefined") {
+        const el = new Audio();
+        el.setAttribute("playsinline", "true");
+        el.preload = "auto";
+        // Tiny valid silent WAV data URI to unlock HTMLAudioElement on iOS
+        el.src =
+          "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        void el.play().then(() => el.pause()).catch(() => undefined);
+        this.sharedAudioEl = el;
+      }
+    } catch {
+      // ignore HTMLAudio unlock failure
+    }
+  }
+
+  replayLastBlocked(): void {
+    if (!this.lastBlockedClip) return;
+    const clip = this.lastBlockedClip;
+    this.lastBlockedClip = null;
+    this.unlockAudio();
+    this.enqueue(clip);
+  }
 
   isReceiveEnabled(): boolean {
     return this.receiveEnabled;
@@ -241,13 +341,12 @@ export class PttAudioPlayer {
 
   enqueue(clip: IncomingVoiceClip): boolean {
     if (!this.receiveEnabled) return false;
-    // Cap queue to latest 5 clips to avoid stale chatter buildup
     if (this.queue.length >= 5) {
       this.queue.shift();
     }
     this.queue.push(clip);
     if (!this.playing) {
-      this.playNext();
+      void this.playNext();
     }
     return true;
   }
@@ -266,8 +365,19 @@ export class PttAudioPlayer {
   }
 
   private stopCurrent(): void {
+    if (this.currentSource) {
+      try {
+        this.currentSource.onended = null;
+        this.currentSource.stop();
+      } catch {
+        // ignore
+      }
+      this.currentSource = null;
+    }
     if (this.currentAudio) {
       try {
+        this.currentAudio.onended = null;
+        this.currentAudio.onerror = null;
         this.currentAudio.pause();
       } catch {
         // ignore
@@ -284,7 +394,7 @@ export class PttAudioPlayer {
     }
   }
 
-  private playNext(): void {
+  private async playNext(): Promise<void> {
     const next = this.queue.shift();
     if (!next || !this.receiveEnabled) {
       this.playing = false;
@@ -295,34 +405,65 @@ export class PttAudioPlayer {
     this.playing = true;
     this.onPlayingStateChange?.(next);
 
-    try {
-      let url = "";
-      if (!this.audioFactory) {
-        const blob = base64ToBlob(next.audioBase64, next.mimeType);
-        url = URL.createObjectURL(blob);
-        this.currentUrl = url;
-      }
-
-      const audio: AudioLike = this.audioFactory
-        ? this.audioFactory(url)
-        : (new Audio(url) as unknown as AudioLike);
-      this.currentAudio = audio;
-
-      const finish = () => {
-        this.stopCurrent();
-        if (this.queue.length > 0 && this.receiveEnabled) {
-          this.playNext();
-        }
-      };
-
-      audio.onended = finish;
-      audio.onerror = finish;
-      void audio.play().catch(finish);
-    } catch {
+    const finish = () => {
       this.stopCurrent();
       if (this.queue.length > 0 && this.receiveEnabled) {
-        this.playNext();
+        void this.playNext();
       }
+    };
+
+    // Custom factory path (used in unit tests)
+    if (this.audioFactory) {
+      const audio = this.audioFactory("");
+      this.currentAudio = audio;
+      audio.onended = finish;
+      audio.onerror = finish;
+      try {
+        await audio.play();
+      } catch {
+        finish();
+      }
+      return;
+    }
+
+    // Path 1: Unlocked Web Audio API (most reliable on iOS Safari once unlocked!)
+    if (this.audioCtx) {
+      try {
+        if (this.audioCtx.state === "suspended") {
+          await this.audioCtx.resume();
+        }
+        const bytes = base64ToUint8Array(next.audioBase64);
+        const arrayBuf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+        const decoded = await this.audioCtx.decodeAudioData(arrayBuf as ArrayBuffer);
+        if (!this.playing) return; // interrupted while decoding
+        const source = this.audioCtx.createBufferSource();
+        source.buffer = decoded;
+        source.connect(this.audioCtx.destination);
+        this.currentSource = source;
+        source.onended = finish;
+        source.start(0);
+        return;
+      } catch {
+        // Fall through to HTMLAudioElement fallback
+      }
+    }
+
+    // Path 2: Reusable unlocked HTMLAudioElement fallback
+    try {
+      const blob = base64ToBlob(next.audioBase64, next.mimeType);
+      const url = URL.createObjectURL(blob);
+      this.currentUrl = url;
+      const el = this.sharedAudioEl ?? new Audio();
+      el.setAttribute("playsinline", "true");
+      el.src = url;
+      this.currentAudio = el as unknown as AudioLike;
+      el.onended = finish;
+      el.onerror = finish;
+      await el.play();
+    } catch {
+      this.lastBlockedClip = next;
+      this.onPlaybackBlocked?.(next);
+      finish();
     }
   }
 }

@@ -7,6 +7,7 @@ export interface ConvoyClientCallbacks {
   onRoomUpdate: (room: RoomPublicSnapshot | null) => void;
   onPresetAlert: (alert: { nickname: string; label: string; code: PresetMessageCode; at: number }) => void;
   onVoiceClip?: (clip: { nickname: string; mimeType: string; audioBase64: string; durationMs: number; at: number }) => void;
+  onVoiceClipAck?: (ack: { deliveredTo: number; durationMs: number }) => void;
   onRoomExpired: (roomCode: string) => void;
   onError: (code: string, message: string) => void;
 }
@@ -230,10 +231,17 @@ export class ConvoyClient {
           case "voice_clip_broadcast": {
             this.callbacks.onVoiceClip?.({
               nickname: String(msg.nickname ?? ""),
-              mimeType: String(msg.mimeType ?? "audio/webm"),
+              mimeType: String(msg.mimeType ?? "audio/mp4"),
               audioBase64: String(msg.audioBase64 ?? ""),
               durationMs: Number(msg.durationMs ?? 0),
               at: Number(msg.at ?? Date.now()),
+            });
+            break;
+          }
+          case "voice_clip_ack": {
+            this.callbacks.onVoiceClipAck?.({
+              deliveredTo: Number(msg.deliveredTo ?? 0),
+              durationMs: Number(msg.durationMs ?? 0),
             });
             break;
           }

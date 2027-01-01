@@ -277,18 +277,23 @@ describe("Convoy WebSocket Server (Hard Privacy, Expiry & Rate Limit Rules)", ()
     const badMime = await alice.nextMessage((m) => m.type === "error");
     expect(badMime.type === "error" && badMime.code).toBe("VOICE_CLIP_INVALID");
 
-    // 2. Valid voice clip -> Bob receives it; Alice (sender) & Outsider (other room) do NOT
+    // 2. Valid voice clip (including larger iOS AAC payload) -> Bob receives it + Alice receives voice_clip_ack
+    const fakeIosAac = Buffer.alloc(180_000, 0x41).toString("base64");
     alice.send({
       type: "voice_clip",
-      mimeType: "audio/webm;codecs=opus",
-      audioBase64: Buffer.from("fake-opus-audio").toString("base64"),
-      durationMs: 2500,
+      mimeType: "audio/mp4;codecs=mp4a.40.2",
+      audioBase64: fakeIosAac,
+      durationMs: 9500,
     });
+    const ackToAlice = await alice.nextMessage((m) => m.type === "voice_clip_ack");
+    expect(ackToAlice.type === "voice_clip_ack" && ackToAlice.deliveredTo).toBe(1);
+
     const receivedByBob = await bob.nextMessage((m) => m.type === "voice_clip_broadcast");
     expect(receivedByBob.type).toBe("voice_clip_broadcast");
     if (receivedByBob.type === "voice_clip_broadcast") {
       expect(receivedByBob.nickname).toBe("阿明");
-      expect(receivedByBob.durationMs).toBe(2500);
+      expect(receivedByBob.durationMs).toBe(9500);
+      expect(receivedByBob.audioBase64.length).toBe(fakeIosAac.length);
     }
 
     // Verify outsider receives pong cleanly without any leaked voice_clip_broadcast

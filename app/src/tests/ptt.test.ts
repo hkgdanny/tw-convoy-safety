@@ -18,9 +18,12 @@ function makeFakeAudio(): AudioLike & { paused: boolean; played: boolean } {
 }
 
 describe("Push-to-Talk (PTT) Codec Selection & Safety-Priority Playback", () => {
-  it("selects WebM/Opus on Chrome/Android and falls back cleanly to MP4 on iOS Safari", () => {
-    expect(selectSupportedVoiceMimeType((m) => m === "audio/webm;codecs=opus")).toBe("audio/webm;codecs=opus");
+  it("prefers cross-platform MP4/AAC when supported and falls back to WebM/Opus", () => {
+    expect(selectSupportedVoiceMimeType((m) => m === "audio/mp4;codecs=mp4a.40.2" || m === "audio/webm;codecs=opus")).toBe(
+      "audio/mp4;codecs=mp4a.40.2"
+    );
     expect(selectSupportedVoiceMimeType((m) => m === "audio/mp4")).toBe("audio/mp4");
+    expect(selectSupportedVoiceMimeType((m) => m === "audio/webm;codecs=opus")).toBe("audio/webm;codecs=opus");
   });
 
   it("immediately interrupts convoy chatter when a speed-camera safety alert fires", () => {
