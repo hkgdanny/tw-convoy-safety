@@ -31,7 +31,7 @@ export class ScreenWakeLockManager {
       return {
         supported: false,
         active: false,
-        message: "此瀏覽器不支援自動防熄屏，請手動將手機螢幕設為常亮",
+        message: "此瀏覽器不支援自動螢幕常亮，請手動將手機設為永不休眠",
       };
     }
 
@@ -49,7 +49,7 @@ export class ScreenWakeLockManager {
       return {
         supported: true,
         active: false,
-        message: "無法啟用自動防熄屏（可能處於省電模式），請手動設定螢幕常亮",
+        message: "無法啟用螢幕常亮（可能處於省電模式），請手動設定螢幕常亮",
       };
     }
   }

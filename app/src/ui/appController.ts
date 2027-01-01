@@ -163,7 +163,7 @@ export class AppController {
           </div>
           <div class="status-pills">
             <span id="pill-data" class="pill">資料載入中...</span>
-            <span id="pill-wakelock" class="pill">防熄屏未啟用</span>
+            <span id="pill-wakelock" class="pill">螢幕常亮未啟用</span>
             <span id="pill-ws" class="pill">車隊未連線</span>
             <span id="pill-sharing" class="pill hidden">🟢 位置分享中</span>
           </div>
@@ -274,7 +274,7 @@ export class AppController {
             <div class="preset-grid">
               <button class="btn preset-btn" data-preset="at_service_area">☕ 我到服務區</button>
               <button class="btn preset-btn" data-preset="traffic_jam">🚗 塞車</button>
-              <button class="btn preset-btn" data-preset="follow_me">🧭 跟住我</button>
+              <button class="btn preset-btn" data-preset="follow_me">🧭 跟著我</button>
               <button class="btn preset-btn" data-preset="arrived">🏕️ 已到達</button>
             </div>
 
@@ -293,11 +293,11 @@ export class AppController {
 
           <!-- Privacy & Data Attribution Card -->
           <section class="card" style="font-size: 12px; color: var(--muted); line-height: 1.5;">
-            <h3>ℹ️ 資料來源與私隱說明</h3>
+            <h3>ℹ️ 資料來源與隱私說明</h3>
             <div id="data-meta-detail">載入中...</div>
             <div>• 測速資料：內政部警政署等官方開放資料（OGDL-Taiwan-1.0）</div>
             <div>• 地圖圖磚：OpenStreetMap contributors（ODbL 1.0），支援環境變數 <code>VITE_MAP_TILE_URL</code> 自訂</div>
-            <div>• 無廣告、無追蹤器、不記錄歷史軌跡；手機實測 GPS 與防熄屏請透過 HTTPS 部署</div>
+            <div>• 無廣告、無追蹤器、不記錄歷史軌跡；手機實測 GPS 與螢幕常亮請透過 HTTPS 開啟</div>
           </section>
         </aside>
 
@@ -409,7 +409,7 @@ export class AppController {
         this.gpsWatchId = null;
       }
       await this.wakeLock.release();
-      wakePill.textContent = "防熄屏未啟用";
+      wakePill.textContent = "螢幕常亮未啟用";
       wakePill.className = "pill";
       return;
     }
@@ -706,7 +706,7 @@ export class AppController {
     hudBtn.classList.toggle("recording", recording);
     drawerBtn.classList.toggle("recording", recording);
     hudBtn.textContent = recording ? "🔴 說話中..." : "🎙️ 按住對講";
-    drawerBtn.textContent = recording ? "🔴 說話中...（放手即傳送）" : "🎙️ 按住說話（最長 15 秒）";
+    drawerBtn.textContent = recording ? "🔴 說話中...（放開即傳送）" : "🎙️ 按住說話（最長 15 秒）";
   }
 
   private togglePttReceive(): void {

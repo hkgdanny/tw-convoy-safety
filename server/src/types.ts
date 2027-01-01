@@ -3,7 +3,7 @@ export type PresetMessageCode = "at_service_area" | "traffic_jam" | "follow_me" 
 export const PRESET_MESSAGES: Record<PresetMessageCode, string> = {
   at_service_area: "我到服務區",
   traffic_jam: "塞車",
-  follow_me: "跟住我",
+  follow_me: "跟著我",
   arrived: "已到達",
 };
 
