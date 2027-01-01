@@ -105,7 +105,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
   }
 
   const httpServer = http.createServer((req, res) => {
-    if (req.url === "/health") {
+    if (req.url === "/" || req.url === "/health") {
       const stats = store.getStats();
       res.writeHead(200, {
         "Content-Type": "application/json",
@@ -114,6 +114,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
       res.end(
         JSON.stringify({
           status: "ok",
+          service: "tw-convoy-safety-ws",
           storage: "memory-only",
           roomTtlMs: config.roomTtlMs,
           activeRooms: stats.activeRooms,
