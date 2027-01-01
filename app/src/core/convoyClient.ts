@@ -6,6 +6,7 @@ export interface ConvoyClientCallbacks {
   onConnectionChange: (state: ConnectionState, detail?: string) => void;
   onRoomUpdate: (room: RoomPublicSnapshot | null) => void;
   onPresetAlert: (alert: { nickname: string; label: string; code: PresetMessageCode; at: number }) => void;
+  onVoiceClip?: (clip: { nickname: string; mimeType: string; audioBase64: string; durationMs: number; at: number }) => void;
   onRoomExpired: (roomCode: string) => void;
   onError: (code: string, message: string) => void;
 }
@@ -118,6 +119,16 @@ export class ConvoyClient {
     this.sendRaw({ type: "preset_message", code });
   }
 
+  sendVoiceClip(mimeType: string, audioBase64: string, durationMs: number): void {
+    if (!this.room) return;
+    this.sendRaw({
+      type: "voice_clip",
+      mimeType,
+      audioBase64,
+      durationMs,
+    });
+  }
+
   setWaypoint(wp: { id: string; kind: WaypointKind; name: string; lat: number; lon: number }): void {
     this.sendRaw({ type: "set_waypoint", waypoint: wp });
   }
@@ -198,6 +209,16 @@ export class ConvoyClient {
               nickname: String(msg.nickname ?? ""),
               label: String(msg.label ?? ""),
               code: msg.code as PresetMessageCode,
+              at: Number(msg.at ?? Date.now()),
+            });
+            break;
+          }
+          case "voice_clip_broadcast": {
+            this.callbacks.onVoiceClip?.({
+              nickname: String(msg.nickname ?? ""),
+              mimeType: String(msg.mimeType ?? "audio/webm"),
+              audioBase64: String(msg.audioBase64 ?? ""),
+              durationMs: Number(msg.durationMs ?? 0),
               at: Number(msg.at ?? Date.now()),
             });
             break;

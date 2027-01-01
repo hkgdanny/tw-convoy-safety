@@ -101,6 +101,12 @@ export type ClientMessage =
       id: string;
     }
   | {
+      type: "voice_clip";
+      mimeType: string;
+      audioBase64: string;
+      durationMs: number;
+    }
+  | {
       type: "leave_room";
     }
   | {
@@ -128,6 +134,16 @@ export type ServerMessage =
       at: number;
     }
   | {
+      type: "voice_clip_broadcast";
+      roomCode: string;
+      deviceId: string;
+      nickname: string;
+      mimeType: string;
+      audioBase64: string;
+      durationMs: number;
+      at: number;
+    }
+  | {
       type: "room_expired";
       roomCode: string;
     }
@@ -151,6 +167,7 @@ export type ServerMessage =
         | "ROOM_EXPIRED"
         | "ROOM_FULL"
         | "RATE_LIMITED"
+        | "VOICE_CLIP_INVALID"
         | "NOT_IN_ROOM";
       message: string;
     };

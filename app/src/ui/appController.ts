@@ -4,6 +4,7 @@ import { loadCamerasWithOfflineFallback } from "../core/cameraStore.js";
 import { ConvoyClient, type ConnectionState } from "../core/convoyClient.js";
 import { evaluateDrivingSafety } from "../core/drivingSafety.js";
 import { estimateEtaMinutes, formatDistance, haversineDistanceM } from "../core/geo.js";
+import { PttAudioPlayer, PttRecorder } from "../core/ptt.js";
 import { DEMO_OFF_CORRIDOR_CAMERA, RouteSimulator } from "../core/simulator.js";
 import { LocationBroadcastThrottle } from "../core/throttle.js";
 import { VoiceAlertController } from "../core/voice.js";
@@ -50,6 +51,8 @@ export class AppController {
   private readonly voice = new VoiceAlertController();
   private readonly wakeLock = new ScreenWakeLockManager();
   private readonly simulator = new RouteSimulator();
+  private readonly pttRecorder = new PttRecorder();
+  private readonly pttPlayer: PttAudioPlayer;
   private convoyClient: ConvoyClient;
 
   private drivingActive = false;
@@ -62,6 +65,17 @@ export class AppController {
   private relativeTimeTimer: number | null = null;
 
   constructor(private readonly root: HTMLElement) {
+    this.pttPlayer = new PttAudioPlayer((playingClip) => {
+      const banner = this.root.querySelector<HTMLElement>("#ptt-playing-banner");
+      if (!banner) return;
+      if (playingClip) {
+        banner.textContent = `🎙️ ${playingClip.nickname} 對講中...（${Math.max(1, Math.round(playingClip.durationMs / 1000))}秒）`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    });
+
     this.convoyClient = new ConvoyClient(resolveWsUrl(), {
       onConnectionChange: (state, detail) => {
         this.connectionState = state;
@@ -82,7 +96,13 @@ export class AppController {
         this.showToast(`📢 ${alert.nickname}：${alert.label}`);
         this.voice.speak(`隊友 ${alert.nickname} 回報：${alert.label}`);
       },
+      onVoiceClip: (clip) => {
+        if (this.pttPlayer.isReceiveEnabled()) {
+          this.pttPlayer.enqueue(clip);
+        }
+      },
       onRoomExpired: (roomCode) => {
+        this.pttPlayer.stopAndClear();
         this.showToast(`⏰ 房間 ${roomCode} 已過期，所有位置資料已自伺服器記憶體清除`);
         this.renderConvoyState();
       },
@@ -162,6 +182,7 @@ export class AppController {
             </div>
 
             <div id="alert-banner" class="alert-banner hidden"></div>
+            <div id="ptt-playing-banner" class="alert-banner tile-offline hidden"></div>
             <div id="section-banner" class="alert-banner hidden" style="border-color: #a855f7; background: rgba(88, 28, 135, 0.94);"></div>
             <div id="safety-lock-banner" class="alert-banner safety-lock hidden"></div>
             <div id="tile-offline-banner" class="alert-banner tile-offline hidden"></div>
@@ -173,6 +194,7 @@ export class AppController {
 
           <div class="start-bar">
             <button id="btn-start-driving" class="btn btn-primary">🚗 開始駕駛／啟用提醒</button>
+            <button id="btn-ptt-hud" class="btn btn-ptt hidden">🎙️ 按住對講</button>
             <button id="btn-voice-toggle" class="btn">🔊 語音：開</button>
             <button id="btn-open-drawer" class="btn mobile-only">🏕️ 車隊／測試</button>
             <button id="btn-sim-route" class="btn desktop-sim-btn">🧪 模擬國道1號路線</button>
@@ -233,6 +255,12 @@ export class AppController {
             </div>
             <div style="font-size: 11px; color: var(--muted);" id="room-expiry-info"></div>
 
+            <div style="margin-top: 4px; font-size: 12px; color: var(--accent); font-weight: 700;">車隊對講機（按住說話、不存錄音、測速提醒優先）</div>
+            <div style="display: flex; gap: 6px;">
+              <button id="btn-ptt-drawer" class="btn btn-ptt" style="flex:1; padding: 13px 10px; font-size: 15px;">🎙️ 按住說話（最長 15 秒）</button>
+              <button id="btn-ptt-mute" class="btn btn-sm">📻 收聽：開</button>
+            </div>
+
             <div style="margin-top: 4px; font-size: 12px; color: var(--accent); font-weight: 700;">一鍵回報（行車中免打字）</div>
             <div class="preset-grid">
               <button class="btn preset-btn" data-preset="at_service_area">☕ 我到服務區</button>
@@ -288,6 +316,9 @@ export class AppController {
     this.el("#btn-recenter").addEventListener("click", () => this.mapView.recenterOnSelf());
     this.el("#btn-open-drawer").addEventListener("click", () => this.setDrawerOpen(true));
     this.el("#btn-close-drawer").addEventListener("click", () => this.setDrawerOpen(false));
+    this.el("#btn-ptt-mute").addEventListener("click", () => this.togglePttReceive());
+    this.bindPttButton(this.el("#btn-ptt-hud"));
+    this.bindPttButton(this.el("#btn-ptt-drawer"));
 
     this.el("#btn-create-room").addEventListener("click", () => this.handleCreateRoom());
     this.el("#btn-join-room").addEventListener("click", () => this.handleJoinRoom());
@@ -494,6 +525,8 @@ export class AppController {
       )}m）`;
 
       if (evalRes.newlyTriggeredAlert) {
+        // Hard safety rule: speed-camera warning always takes priority over convoy chatter
+        this.pttPlayer.interruptForSafetyAlert();
         this.voice.speak(evalRes.newlyTriggeredAlert.spokenText, evalRes.newlyTriggeredAlert.isOverspeed);
       }
     } else {
@@ -593,21 +626,79 @@ export class AppController {
     }
   }
 
+  private bindPttButton(btn: HTMLElement): void {
+    const startTalk = (ev: Event) => {
+      ev.preventDefault();
+      if (!this.currentRoom || this.pttRecorder.isRecording()) return;
+      this.setPttVisualRecording(true);
+      void this.pttRecorder
+        .start((autoClip) => {
+          this.setPttVisualRecording(false);
+          if (autoClip) {
+            this.convoyClient.sendVoiceClip(autoClip.mimeType, autoClip.audioBase64, autoClip.durationMs);
+            this.showToast(`🎙️ 已傳送對講語音（${Math.round(autoClip.durationMs / 1000)} 秒）`);
+          }
+        })
+        .catch((err) => {
+          this.setPttVisualRecording(false);
+          this.showToast(`⚠️ 無法啟用麥克風：${err instanceof Error ? err.message : String(err)}`);
+        });
+    };
+
+    const stopTalk = (ev: Event) => {
+      ev.preventDefault();
+      if (!this.pttRecorder.isRecording()) return;
+      this.setPttVisualRecording(false);
+      void this.pttRecorder.stop().then((clip) => {
+        if (!clip) {
+          this.showToast("🎙️ 按住時間過短（需至少 0.4 秒），已取消傳送");
+          return;
+        }
+        this.convoyClient.sendVoiceClip(clip.mimeType, clip.audioBase64, clip.durationMs);
+        this.showToast(`🎙️ 已傳送對講語音（${Math.max(1, Math.round(clip.durationMs / 1000))} 秒）`);
+      });
+    };
+
+    btn.addEventListener("pointerdown", startTalk);
+    btn.addEventListener("pointerup", stopTalk);
+    btn.addEventListener("pointercancel", stopTalk);
+    btn.addEventListener("pointerleave", stopTalk);
+    btn.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+
+  private setPttVisualRecording(recording: boolean): void {
+    const hudBtn = this.el("#btn-ptt-hud");
+    const drawerBtn = this.el("#btn-ptt-drawer");
+    hudBtn.classList.toggle("recording", recording);
+    drawerBtn.classList.toggle("recording", recording);
+    hudBtn.textContent = recording ? "🔴 說話中..." : "🎙️ 按住對講";
+    drawerBtn.textContent = recording ? "🔴 說話中...（放手即傳送）" : "🎙️ 按住說話（最長 15 秒）";
+  }
+
+  private togglePttReceive(): void {
+    const next = !this.pttPlayer.isReceiveEnabled();
+    this.pttPlayer.setReceiveEnabled(next);
+    this.el("#btn-ptt-mute").textContent = next ? "📻 收聽：開" : "🔇 收聽：關";
+  }
+
   private renderConvoyState(): void {
     const joinCard = this.el("#convoy-join-card");
     const activeCard = this.el("#convoy-active-card");
     const topSharePill = this.el("#pill-sharing");
+    const hudPttBtn = this.el("#btn-ptt-hud");
 
     if (!this.currentRoom) {
       joinCard.classList.remove("hidden");
       activeCard.classList.add("hidden");
       topSharePill.classList.add("hidden");
+      hudPttBtn.classList.add("hidden");
       return;
     }
 
     joinCard.classList.add("hidden");
     activeCard.classList.remove("hidden");
     topSharePill.classList.remove("hidden");
+    hudPttBtn.classList.remove("hidden");
 
     const room = this.currentRoom;
     this.el("#active-room-code").textContent = room.roomCode;

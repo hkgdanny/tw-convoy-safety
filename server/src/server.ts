@@ -12,6 +12,18 @@ interface SocketSession {
   roomCode: string | null;
   deviceId: string | null;
   isAlive: boolean;
+  lastVoiceClipAt: number;
+}
+
+const ALLOWED_VOICE_MIME_PREFIXES = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"];
+const MAX_VOICE_BASE64_CHARS = 160_000; // ~120 KB raw compressed audio (~15s max)
+const MIN_VOICE_DURATION_MS = 300;
+const MAX_VOICE_DURATION_MS = 16_000;
+const VOICE_COOLDOWN_MS = 1200;
+
+export function isValidVoiceMimeType(mimeType: string): boolean {
+  const lower = mimeType.trim().toLowerCase();
+  return ALLOWED_VOICE_MIME_PREFIXES.some((prefix) => lower === prefix || lower.startsWith(`${prefix};`));
 }
 
 export interface ConvoyServerHandle {
@@ -69,11 +81,12 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
     }
   }
 
-  function broadcastToRoom(roomCode: string, msg: ServerMessage): void {
+  function broadcastToRoom(roomCode: string, msg: ServerMessage, excludeSession?: SocketSession): void {
     const set = roomSockets.get(roomCode);
     if (!set) return;
     const payload = JSON.stringify(msg);
     for (const s of set) {
+      if (excludeSession && s === excludeSession) continue;
       if (s.ws.readyState === WebSocket.OPEN) {
         s.ws.send(payload);
       }
@@ -113,7 +126,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
     res.end(JSON.stringify({ error: "Not Found" }));
   });
 
-  const wss = new WebSocketServer({ server: httpServer, maxPayload: 16 * 1024 });
+  const wss = new WebSocketServer({ server: httpServer, maxPayload: 192 * 1024 });
 
   wss.on("connection", (ws, req) => {
     const forwardedFor = req.headers["x-forwarded-for"];
@@ -128,6 +141,7 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
       roomCode: null,
       deviceId: null,
       isAlive: true,
+      lastVoiceClipAt: 0,
     };
     sessions.add(session);
 
@@ -323,6 +337,58 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
             return;
           }
           broadcastToRoom(session.roomCode, { type: "room_state", room: res.room });
+          return;
+        }
+
+        case "voice_clip": {
+          if (!session.roomCode || !session.deviceId) {
+            sendJson(ws, { type: "error", code: "NOT_IN_ROOM", message: "尚未加入車隊房間" });
+            return;
+          }
+          const now = Date.now();
+          if (now - session.lastVoiceClipAt < VOICE_COOLDOWN_MS) {
+            sendJson(ws, { type: "error", code: "RATE_LIMITED", message: "對講機發送過於頻繁，請稍候" });
+            return;
+          }
+          const mimeType = String(msg.mimeType ?? "").trim();
+          const audioBase64 = String(msg.audioBase64 ?? "");
+          const durationMs = Number(msg.durationMs);
+          if (
+            !isValidVoiceMimeType(mimeType) ||
+            !audioBase64 ||
+            audioBase64.length > MAX_VOICE_BASE64_CHARS ||
+            !Number.isFinite(durationMs) ||
+            durationMs < MIN_VOICE_DURATION_MS ||
+            durationMs > MAX_VOICE_DURATION_MS
+          ) {
+            sendJson(ws, {
+              type: "error",
+              code: "VOICE_CLIP_INVALID",
+              message: "語音格式不支援或超過 15 秒長度限制",
+            });
+            return;
+          }
+          const memberRes = store.getMemberNickname(session.roomCode, session.deviceId);
+          if (!memberRes.ok) {
+            if (memberRes.expired) expireRoomSockets(session.roomCode);
+            return;
+          }
+          session.lastVoiceClipAt = now;
+          // Pure pass-through relay to peers in the same room ONLY (never stored in memory or disk)
+          broadcastToRoom(
+            session.roomCode,
+            {
+              type: "voice_clip_broadcast",
+              roomCode: session.roomCode,
+              deviceId: session.deviceId,
+              nickname: memberRes.nickname,
+              mimeType,
+              audioBase64,
+              durationMs,
+              at: now,
+            },
+            session
+          );
           return;
         }
 

@@ -320,6 +320,22 @@ body,
   color: #fef3c7;
 }
 
+.btn-ptt {
+  background: #0f766e;
+  border-color: #2dd4bf;
+  color: #f0fdfa;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.btn-ptt.recording {
+  background: #b91c1c;
+  border-color: #fca5a5;
+  color: #ffffff;
+  animation: pulse 0.6s infinite alternate;
+}
+
 .btn-sm {
   padding: 6px 10px;
   font-size: 12px;

@@ -284,6 +284,18 @@ export class RoomStore {
     return { ok: true, room: this.toPublicSnapshot(room) };
   }
 
+  getMemberNickname(
+    roomCode: string,
+    deviceId: string
+  ): { ok: true; nickname: string } | { ok: false; expired: boolean } {
+    const { room, expired } = this.getActiveRoom(roomCode);
+    if (!room) return { ok: false, expired };
+    const member = room.members.get(deviceId);
+    if (!member) return { ok: false, expired: false };
+    member.lastSeenAt = this.nowFn();
+    return { ok: true, nickname: member.nickname };
+  }
+
   leaveRoom(roomCode: string, deviceId: string): RoomPublicSnapshot | null {
     const { room } = this.getActiveRoom(roomCode);
     if (!room) return null;

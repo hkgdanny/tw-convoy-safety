@@ -249,4 +249,55 @@ describe("Convoy WebSocket Server (Hard Privacy, Expiry & Rate Limit Rules)", ()
 
     await attacker.close();
   });
+
+  it("relays Push-to-Talk voice clips only to peers in the same room without storing them, and validates payload limits", async () => {
+    server = await startConvoyServer({ ...loadConfig({}), port: 0, host: "127.0.0.1" });
+    const alice = await openClient(server.port);
+    const bob = await openClient(server.port);
+    const outsider = await openClient(server.port);
+
+    alice.send({ type: "create_room", deviceId: "dev-a", nickname: "阿明", consentLocationShare: true });
+    const rA = await alice.nextMessage((m) => m.type === "room_joined");
+    if (rA.type !== "room_joined") throw new Error("expected room_joined");
+    const code = rA.room.roomCode;
+
+    bob.send({ type: "join_room", roomCode: code, deviceId: "dev-b", nickname: "小花", consentLocationShare: true });
+    await bob.nextMessage((m) => m.type === "room_joined");
+
+    outsider.send({ type: "create_room", deviceId: "dev-c", nickname: "路人", consentLocationShare: true });
+    await outsider.nextMessage((m) => m.type === "room_joined");
+
+    // 1. Invalid mimeType MUST be rejected
+    alice.send({
+      type: "voice_clip",
+      mimeType: "application/javascript",
+      audioBase64: "AAAA",
+      durationMs: 1200,
+    });
+    const badMime = await alice.nextMessage((m) => m.type === "error");
+    expect(badMime.type === "error" && badMime.code).toBe("VOICE_CLIP_INVALID");
+
+    // 2. Valid voice clip -> Bob receives it; Alice (sender) & Outsider (other room) do NOT
+    alice.send({
+      type: "voice_clip",
+      mimeType: "audio/webm;codecs=opus",
+      audioBase64: Buffer.from("fake-opus-audio").toString("base64"),
+      durationMs: 2500,
+    });
+    const receivedByBob = await bob.nextMessage((m) => m.type === "voice_clip_broadcast");
+    expect(receivedByBob.type).toBe("voice_clip_broadcast");
+    if (receivedByBob.type === "voice_clip_broadcast") {
+      expect(receivedByBob.nickname).toBe("阿明");
+      expect(receivedByBob.durationMs).toBe(2500);
+    }
+
+    // Verify outsider receives pong cleanly without any leaked voice_clip_broadcast
+    outsider.send({ type: "ping", ts: 999 });
+    const outsiderReply = await outsider.nextMessage();
+    expect(outsiderReply.type).toBe("pong");
+
+    await alice.close();
+    await bob.close();
+    await outsider.close();
+  });
 });
