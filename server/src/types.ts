@@ -65,6 +65,13 @@ export type ClientMessage =
       consentLocationShare: boolean;
     }
   | {
+      type: "join_or_create_room";
+      roomCode: string;
+      deviceId: string;
+      nickname: string;
+      consentLocationShare: boolean;
+    }
+  | {
       type: "location_update";
       lat: number;
       lon: number;

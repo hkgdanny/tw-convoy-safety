@@ -28,6 +28,12 @@ const QUICK_WAYPOINTS: Array<{ id: string; kind: WaypointKind; name: string; lat
   { id: "wp-madou", kind: "meetup", name: "國1 麻豆交流道集合點", lat: 23.1825, lon: 120.2328 },
 ];
 
+function resolveDefaultRoomCode(): string {
+  const configured = (import.meta.env.VITE_DEFAULT_ROOM_CODE as string | undefined)?.trim();
+  if (configured && /^\d{6}$/.test(configured)) return configured;
+  return "888888";
+}
+
 function resolveWsUrl(): string {
   const configured = import.meta.env.VITE_WS_URL as string | undefined;
   if (configured) return configured;
@@ -194,7 +200,7 @@ export class AppController {
 
           <div class="start-bar">
             <button id="btn-start-driving" class="btn btn-primary">🚗 開始駕駛／啟用提醒</button>
-            <button id="btn-ptt-hud" class="btn btn-ptt hidden">🎙️ 按住對講</button>
+            <button id="btn-ptt-hud" class="btn btn-ptt">🎙️ 按住對講</button>
             <button id="btn-voice-toggle" class="btn">🔊 語音：開</button>
             <button id="btn-open-drawer" class="btn mobile-only">🏕️ 車隊／測試</button>
             <button id="btn-sim-route" class="btn desktop-sim-btn">🧪 模擬國道1號路線</button>
@@ -219,25 +225,28 @@ export class AppController {
             </div>
           </section>
 
-          <!-- Join / Create Room Card -->
+          <!-- Direct Single-Group Join Card -->
           <section id="convoy-join-card" class="card">
-            <h3>🏕️ 朋友車隊房間（無註冊、純記憶體）</h3>
+            <h3>🏕️ 加入露營車隊（免註冊、純記憶體）</h3>
             <div class="field">
-              <label for="input-nickname">你的車隊暱稱（1–24字）</label>
-              <input id="input-nickname" class="safety-lockable" type="text" maxlength="24" placeholder="例如：阿明露營車" value="" />
-            </div>
-            <div class="field">
-              <label for="input-room-code">加入現有 6 位房間碼（選填）</label>
-              <input id="input-room-code" class="safety-lockable" type="text" maxlength="6" placeholder="例如：482910" inputmode="numeric" />
+              <label for="input-nickname">你的暱稱（1–24字）</label>
+              <input id="input-nickname" class="safety-lockable" type="text" maxlength="24" placeholder="例如：阿明" value="" />
             </div>
             <label class="checkbox-row">
               <input id="input-consent" class="safety-lockable" type="checkbox" />
-              <span>我明確同意與同一房間的朋友即時分享我的位置（伺服器純記憶體轉發、不存歷史軌跡、預設 24 小時過期自動刪除，可隨時暫停或離開）。</span>
+              <span>我明確同意與車隊朋友即時分享我的位置（不存歷史軌跡、24 小時自動過期清除，隨時可暫停或離開）。</span>
             </label>
-            <div style="display: flex; gap: 8px;">
-              <button id="btn-create-room" class="btn btn-primary" style="flex:1; font-size:14px;">建立新房間</button>
-              <button id="btn-join-room" class="btn" style="flex:1;">加入房間</button>
-            </div>
+            <button id="btn-quick-join-group" class="btn btn-primary" style="width:100%; font-size:15px;">🏕️ 一鍵加入露營車隊（即時定位＋對講機）</button>
+            <details style="margin-top:4px; font-size:12px; color:var(--muted);">
+              <summary style="cursor:pointer;">進階：切換其他 6 位房間碼／另開新房</summary>
+              <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+                <input id="input-room-code" class="safety-lockable" type="text" maxlength="6" placeholder="固定群組碼：888888" inputmode="numeric" value="${resolveDefaultRoomCode()}" />
+                <div style="display: flex; gap: 8px;">
+                  <button id="btn-join-room" class="btn btn-sm" style="flex:1;">加入指定房間碼</button>
+                  <button id="btn-create-room" class="btn btn-sm" style="flex:1;">另建隨機新房</button>
+                </div>
+              </div>
+            </details>
           </section>
 
           <!-- Active Room Card -->
@@ -320,6 +329,7 @@ export class AppController {
     this.bindPttButton(this.el("#btn-ptt-hud"));
     this.bindPttButton(this.el("#btn-ptt-drawer"));
 
+    this.el("#btn-quick-join-group").addEventListener("click", () => this.handleQuickJoinDefaultGroup());
     this.el("#btn-create-room").addEventListener("click", () => this.handleCreateRoom());
     this.el("#btn-join-room").addEventListener("click", () => this.handleJoinRoom());
     this.el("#btn-copy-link").addEventListener("click", () => void this.handleCopyInviteLink());
@@ -351,7 +361,7 @@ export class AppController {
     if (room && /^\d{6}$/.test(room)) {
       this.el<HTMLInputElement>("#input-room-code").value = room;
       this.setDrawerOpen(true);
-      this.showToast(`已透過邀請連結填入房間碼 ${room}，請輸入暱稱並勾選同意後加入`);
+      this.showToast(`已透過連結選定車隊房間 ${room}，輸入暱稱按「一鍵加入露營車隊」即可！`);
     }
   }
 
@@ -567,6 +577,25 @@ export class AppController {
     });
   }
 
+  private handleQuickJoinDefaultGroup(): void {
+    const nickname = this.el<HTMLInputElement>("#input-nickname").value.trim();
+    const consent = this.el<HTMLInputElement>("#input-consent").checked;
+    const rawCode = this.el<HTMLInputElement>("#input-room-code").value.trim();
+    const roomCode = /^\d{6}$/.test(rawCode) ? rawCode : resolveDefaultRoomCode();
+    if (!nickname) {
+      this.showToast("請先輸入你的暱稱（例如：阿明）");
+      this.el<HTMLInputElement>("#input-nickname").focus();
+      return;
+    }
+    if (!consent) {
+      this.showToast("請先勾選明確同意分享即時位置");
+      return;
+    }
+    this.throttle.reset();
+    this.convoyClient.joinOrCreateRoom(roomCode, nickname, true);
+    this.setDrawerOpen(false);
+  }
+
   private handleCreateRoom(): void {
     const nickname = this.el<HTMLInputElement>("#input-nickname").value.trim();
     const consent = this.el<HTMLInputElement>("#input-consent").checked;
@@ -629,7 +658,12 @@ export class AppController {
   private bindPttButton(btn: HTMLElement): void {
     const startTalk = (ev: Event) => {
       ev.preventDefault();
-      if (!this.currentRoom || this.pttRecorder.isRecording()) return;
+      if (!this.currentRoom) {
+        this.setDrawerOpen(true);
+        this.showToast("🎙️ 請先輸入暱稱並按「一鍵加入露營車隊」，即可按住對講！");
+        return;
+      }
+      if (this.pttRecorder.isRecording()) return;
       this.setPttVisualRecording(true);
       void this.pttRecorder
         .start((autoClip) => {
@@ -691,14 +725,14 @@ export class AppController {
       joinCard.classList.remove("hidden");
       activeCard.classList.add("hidden");
       topSharePill.classList.add("hidden");
-      hudPttBtn.classList.add("hidden");
+      hudPttBtn.textContent = "🎙️ 按住對講";
       return;
     }
 
     joinCard.classList.add("hidden");
     activeCard.classList.remove("hidden");
     topSharePill.classList.remove("hidden");
-    hudPttBtn.classList.remove("hidden");
+    hudPttBtn.textContent = "🎙️ 按住對講";
 
     const room = this.currentRoom;
     this.el("#active-room-code").textContent = room.roomCode;

@@ -300,4 +300,21 @@ describe("Convoy WebSocket Server (Hard Privacy, Expiry & Rate Limit Rules)", ()
     await bob.close();
     await outsider.close();
   });
+
+  it("supports single-group join_or_create_room so friends auto-join the same fixed room", async () => {
+    server = await startConvoyServer({ ...loadConfig({}), port: 0, host: "127.0.0.1" });
+    const c1 = await openClient(server.port);
+    const c2 = await openClient(server.port);
+
+    c1.send({ type: "join_or_create_room", roomCode: "888888", deviceId: "d1", nickname: "阿明", consentLocationShare: true });
+    const r1 = await c1.nextMessage((m) => m.type === "room_joined");
+    expect(r1.type === "room_joined" && r1.room.roomCode).toBe("888888");
+
+    c2.send({ type: "join_or_create_room", roomCode: "888888", deviceId: "d2", nickname: "小花", consentLocationShare: true });
+    const r2 = await c2.nextMessage((m) => m.type === "room_joined");
+    expect(r2.type === "room_joined" && r2.room.members).toHaveLength(2);
+
+    await c1.close();
+    await c2.close();
+  });
 });

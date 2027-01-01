@@ -161,6 +161,40 @@ export class RoomStore {
     return { ok: true, room: this.toPublicSnapshot(room) };
   }
 
+  /**
+   * Single-group convenience mode: joins the specified 6-digit room if active,
+   * or creates it fresh with standard TTL expiry if not yet created / expired.
+   */
+  joinOrCreateRoom(
+    roomCode: string,
+    deviceId: string,
+    nickname: string
+  ): { ok: true; room: RoomPublicSnapshot } | { ok: false; reason: "ROOM_FULL" } {
+    const existing = this.joinRoom(roomCode, deviceId, nickname);
+    if (existing.ok) return existing;
+    if (existing.reason === "ROOM_FULL") return { ok: false, reason: "ROOM_FULL" };
+
+    const now = this.nowFn();
+    const room: InternalRoom = {
+      roomCode,
+      createdAt: now,
+      expiresAt: now + this.roomTtlMs,
+      waypoints: new Map(),
+      members: new Map(),
+    };
+    room.members.set(deviceId, {
+      deviceId,
+      nickname,
+      sharing: true,
+      arrived: false,
+      location: null,
+      lastPreset: null,
+      lastSeenAt: now,
+    });
+    this.rooms.set(roomCode, room);
+    return { ok: true, room: this.toPublicSnapshot(room) };
+  }
+
   updateLocation(
     roomCode: string,
     deviceId: string,

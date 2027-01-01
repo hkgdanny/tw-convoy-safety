@@ -12,7 +12,7 @@ export interface ConvoyClientCallbacks {
 }
 
 interface PendingJoinIntent {
-  mode: "create" | "join";
+  mode: "create" | "join" | "join_or_create";
   roomCode?: string;
   nickname: string;
   consentLocationShare: boolean;
@@ -87,6 +87,20 @@ export class ConvoyClient {
     this.ensureConnectedAndSend(() => {
       this.sendRaw({
         type: "join_room",
+        roomCode,
+        deviceId: this.deviceId,
+        nickname,
+        consentLocationShare,
+      });
+    });
+  }
+
+  joinOrCreateRoom(roomCode: string, nickname: string, consentLocationShare: boolean): void {
+    this.manualDisconnect = false;
+    this.intent = { mode: "join_or_create", roomCode, nickname, consentLocationShare };
+    this.ensureConnectedAndSend(() => {
+      this.sendRaw({
+        type: "join_or_create_room",
         roomCode,
         deviceId: this.deviceId,
         nickname,
@@ -180,7 +194,7 @@ export class ConvoyClient {
         const roomCode = this.room?.roomCode ?? this.intent.roomCode;
         if (roomCode) {
           this.sendRaw({
-            type: "join_room",
+            type: this.intent.mode === "join_or_create" ? "join_or_create_room" : "join_room",
             roomCode,
             deviceId: this.deviceId,
             nickname: this.intent.nickname,

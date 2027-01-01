@@ -232,6 +232,37 @@ export function createConvoyServer(config: ServerConfig): ConvoyServerHandle {
           return;
         }
 
+        case "join_or_create_room": {
+          if (!rateLimiter.allow(session.clientIp)) {
+            sendJson(ws, { type: "error", code: "RATE_LIMITED", message: "加入車隊嘗試過於頻繁，請稍後再試" });
+            return;
+          }
+          if (msg.consentLocationShare !== true) {
+            sendJson(ws, { type: "error", code: "CONSENT_REQUIRED", message: "必須明確同意分享即時位置才能加入車隊" });
+            return;
+          }
+          const code = String(msg.roomCode ?? "").trim();
+          if (!isValidRoomCode(code)) {
+            sendJson(ws, { type: "error", code: "INVALID_ROOM_CODE", message: "房間碼必須為 6 位數字" });
+            return;
+          }
+          const nickname = sanitizeNickname(String(msg.nickname ?? ""));
+          const deviceId = String(msg.deviceId ?? "").trim().slice(0, 64);
+          if (!nickname || !deviceId) {
+            sendJson(ws, { type: "error", code: "INVALID_NICKNAME", message: "請輸入 1–24 字暱稱" });
+            return;
+          }
+          const res = store.joinOrCreateRoom(code, deviceId, nickname);
+          if (!res.ok) {
+            sendJson(ws, { type: "error", code: "ROOM_FULL", message: "車隊人數已滿" });
+            return;
+          }
+          attachToRoom(session, code, deviceId);
+          sendJson(ws, { type: "room_joined", room: res.room, selfDeviceId: deviceId });
+          broadcastToRoom(code, { type: "room_state", room: res.room });
+          return;
+        }
+
         case "location_update": {
           if (!session.roomCode || !session.deviceId) {
             sendJson(ws, { type: "error", code: "NOT_IN_ROOM", message: "尚未加入車隊房間" });
