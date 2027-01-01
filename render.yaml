@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tw-convoy-safety-ws
+    runtime: docker
+    rootDir: server
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ROOM_TTL_MS
+        value: "86400000"
+      - key: JOIN_RATE_LIMIT_MAX
+        value: "15"

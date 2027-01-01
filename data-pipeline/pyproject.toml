@@ -1,0 +1,11 @@
+[project]
+name = "tw-convoy-data-pipeline"
+version = "0.1.0"
+description = "Official Taiwan speed-camera & traffic-enforcement open-data ingestion and cleaning pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

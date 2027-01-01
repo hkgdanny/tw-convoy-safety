@@ -1,0 +1,68 @@
+name: Build, Test & Deploy PWA to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python & test data-pipeline
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          cd data-pipeline
+          pip install requests
+          python -m unittest discover -s tests -v
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test & build server
+        run: |
+          cd server
+          npm ci
+          npm test
+          npm run build
+
+      - name: Test & build PWA app
+        env:
+          VITE_MAP_TILE_URL: ${{ vars.VITE_MAP_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' }}
+          VITE_MAP_ATTRIBUTION: ${{ vars.VITE_MAP_ATTRIBUTION || '© OpenStreetMap contributors (ODbL)' }}
+          VITE_WS_URL: ${{ vars.VITE_WS_URL || '' }}
+        run: |
+          cd app
+          npm ci
+          npm test
+          npm run build
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

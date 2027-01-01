@@ -1,0 +1,1990 @@
+{
+  "version": "2027.01.01",
+  "updated_at": "2027-01-01T11:46:02.704136+00:00",
+  "count": 99,
+  "reason_distribution": {
+    "unparseable_direction": 99
+  },
+  "items": [
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "屏東縣",
+      "region": "萬巒鄉",
+      "address": "185線與營區路1巷口",
+      "lat_raw": "22.610361",
+      "lon_raw": "120.62002",
+      "direction_raw": "單向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "屏東縣",
+      "region": "內埔鄉",
+      "address": "營區路",
+      "lat_raw": "22.603886",
+      "lon_raw": "120.61131",
+      "direction_raw": "單向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "屏東縣",
+      "region": "新園鄉",
+      "address": "台27線74.3K興安段",
+      "lat_raw": "22.524467",
+      "lon_raw": "120.46287",
+      "direction_raw": "單向",
+      "speed_limit_raw": "70",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "屏東縣",
+      "region": "南州鄉",
+      "address": "187乙線17.33K",
+      "lat_raw": "22.489725",
+      "lon_raw": "120.513214",
+      "direction_raw": "單向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "臺北市",
+      "region": "萬華區",
+      "address": "萬板大橋往臺北下橋處",
+      "lat_raw": "25.03056",
+      "lon_raw": "121.48961",
+      "direction_raw": "往台北市",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "臺北市",
+      "region": "士林區",
+      "address": "仰德大道2段29巷",
+      "lat_raw": "25.104",
+      "lon_raw": "121.54253",
+      "direction_raw": "往下山",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "臺北市",
+      "region": "士林區",
+      "address": "仰德大道四段75號格致國中前",
+      "lat_raw": "25.132162",
+      "lon_raw": "121.54652",
+      "direction_raw": "往下山",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "臺北市",
+      "region": "北投區",
+      "address": "學園路臺北藝術大學門口",
+      "lat_raw": "25.130178",
+      "lon_raw": "121.46587",
+      "direction_raw": "往下山",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "臺北市",
+      "region": "北投區",
+      "address": "竹子湖路2-2號對面陽金公路53號燈桿後方",
+      "lat_raw": "25.164951",
+      "lon_raw": "121.543755",
+      "direction_raw": "往市區",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園區",
+      "address": "中山路941號前",
+      "lat_raw": "24.98775",
+      "lon_raw": "121.284065",
+      "direction_raw": "往市府方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市桃園區",
+      "address": "富國路379號對面",
+      "lat_raw": "25.014463",
+      "lon_raw": "121.285835",
+      "direction_raw": "往蘆竹方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市桃園區",
+      "address": "莊敬路二段路燈桿(0716800)旁",
+      "lat_raw": "25.020542",
+      "lon_raw": "121.288216",
+      "direction_raw": "往寶慶路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市桃園區",
+      "address": "溫州街69號對面",
+      "lat_raw": "25.006742",
+      "lon_raw": "121.29746",
+      "direction_raw": "往大興西路方向",
+      "speed_limit_raw": "30",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園區",
+      "address": "縣府路與中山路口",
+      "lat_raw": "24.991867",
+      "lon_raw": "121.3009",
+      "direction_raw": "中山路上往桃園車站方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園區",
+      "address": "三民路三段與永安路口",
+      "lat_raw": "24.997004",
+      "lon_raw": "121.306335",
+      "direction_raw": "三民路上往龜山",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園區",
+      "address": "復興路與民族路口",
+      "lat_raw": "24.989588",
+      "lon_raw": "121.31011",
+      "direction_raw": "復興路上往中壢",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市桃園區",
+      "address": "春日路561號前",
+      "lat_raw": "25.005",
+      "lon_raw": "121.31246",
+      "direction_raw": "往桃園市區方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園區",
+      "address": "復興路與民生路口",
+      "lat_raw": "24.991064",
+      "lon_raw": "121.315125",
+      "direction_raw": "復興路往市府方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市桃園區",
+      "address": "成功路三段235號前",
+      "lat_raw": "25.00729",
+      "lon_raw": "121.32475",
+      "direction_raw": "往桃園市區方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "中正路四段353號前",
+      "lat_raw": "24.990446",
+      "lon_raw": "121.1744",
+      "direction_raw": "往中壢",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市中壢區",
+      "address": "中正路二段239巷口",
+      "lat_raw": "24.97736",
+      "lon_raw": "121.19523",
+      "direction_raw": "往中壢方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市中壢區",
+      "address": "中豐北路與大圳路一段口",
+      "lat_raw": "24.984825",
+      "lon_raw": "121.2134",
+      "direction_raw": "往市區方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市中壢區",
+      "address": "中豐北路與大圳路一段口",
+      "lat_raw": "24.984001",
+      "lon_raw": "121.214294",
+      "direction_raw": "往高鐵站方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "新生路三段192號前",
+      "lat_raw": "24.991396",
+      "lon_raw": "121.222",
+      "direction_raw": "往大園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "延平路368號對面",
+      "lat_raw": "24.959152",
+      "lon_raw": "121.22454",
+      "direction_raw": "往桃園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "中園路421號前",
+      "lat_raw": "25.002476",
+      "lon_raw": "121.22935",
+      "direction_raw": "往中壢",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "中園路二段346號前",
+      "lat_raw": "24.996529",
+      "lon_raw": "121.23196",
+      "direction_raw": "往大園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "中北路二段468號前(中山東路與中北路口)",
+      "lat_raw": "24.955116",
+      "lon_raw": "121.234436",
+      "direction_raw": "往中原大學方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "環中東路606之16號前",
+      "lat_raw": "24.957594",
+      "lon_raw": "121.248886",
+      "direction_raw": "往平鎮方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "普忠路770巷路口前",
+      "lat_raw": "24.952522",
+      "lon_raw": "121.25115",
+      "direction_raw": "往榮民南路",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市中壢區",
+      "address": "普忠路581巷前",
+      "lat_raw": "24.954819",
+      "lon_raw": "121.25116",
+      "direction_raw": "往環中東路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市中壢區",
+      "address": "晉元路180號對面",
+      "lat_raw": "24.950453",
+      "lon_raw": "121.26084",
+      "direction_raw": "往榮民南路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "中壢區",
+      "address": "崁頂路1401巷仁德公園旁",
+      "lat_raw": "24.95334",
+      "lon_raw": "121.26659",
+      "direction_raw": "往八德方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "石園路327號前",
+      "lat_raw": "24.8736",
+      "lon_raw": "121.26314",
+      "direction_raw": "往員樹林方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大溪區",
+      "address": "康莊路五段6號前",
+      "lat_raw": "24.826963",
+      "lon_raw": "121.266235",
+      "direction_raw": "往龍潭",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "康莊路三段632號對面（台4線34K+200處）",
+      "lat_raw": "24.846693",
+      "lon_raw": "121.27307",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "瑞安路一段(台4線29K+650)崁津橋前)",
+      "lat_raw": "24.874975",
+      "lon_raw": "121.27842",
+      "direction_raw": "往大鶯路方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大溪區",
+      "address": "埔頂路二段72號前",
+      "lat_raw": "24.908733",
+      "lon_raw": "121.27918",
+      "direction_raw": "往八德",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "崎頂下坡路段",
+      "lat_raw": "24.894299",
+      "lon_raw": "121.279785",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "介壽路與仁善街路口",
+      "lat_raw": "24.907955",
+      "lon_raw": "121.28657",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "月眉路1號前約120公尺處",
+      "lat_raw": "24.885729",
+      "lon_raw": "121.28862",
+      "direction_raw": "往桃園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "復興路二段20號前",
+      "lat_raw": "24.880772",
+      "lon_raw": "121.2889",
+      "direction_raw": "往復興方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "大鶯路769巷口",
+      "lat_raw": "24.918503",
+      "lon_raw": "121.29937",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大溪區",
+      "address": "信義路永福派出所前",
+      "lat_raw": "24.89424",
+      "lon_raw": "121.32408",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大溪區",
+      "address": "台七乙線8.8K處",
+      "lat_raw": "24.85182",
+      "lon_raw": "121.35199",
+      "direction_raw": "往大溪",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "楊梅區",
+      "address": "中山北路二段與梅獅路一段口",
+      "lat_raw": "24.911541",
+      "lon_raw": "121.17447",
+      "direction_raw": "中山北路上往平鎮",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市蘆竹區",
+      "address": "大竹北路386號旁",
+      "lat_raw": "25.034035",
+      "lon_raw": "121.24809",
+      "direction_raw": "往大園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "蘆竹區",
+      "address": "文中路一段265巷口前",
+      "lat_raw": "24.989258",
+      "lon_raw": "121.262245",
+      "direction_raw": "往桃園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市蘆竹區",
+      "address": "富國路一段130號前",
+      "lat_raw": "25.045538",
+      "lon_raw": "121.266235",
+      "direction_raw": "往蘆竹方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "蘆竹區",
+      "address": "大竹路109號",
+      "lat_raw": "25.014542",
+      "lon_raw": "121.2712",
+      "direction_raw": "往桃園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "蘆竹區",
+      "address": "蘆興南路408號旁",
+      "lat_raw": "25.033958",
+      "lon_raw": "121.28599",
+      "direction_raw": "往南崁方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "蘆竹區",
+      "address": "中正路369號前",
+      "lat_raw": "25.049377",
+      "lon_raw": "121.29094",
+      "direction_raw": "往桃園交流道方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "蘆竹區",
+      "address": "山林路二段655號前",
+      "lat_raw": "25.081982",
+      "lon_raw": "121.30809",
+      "direction_raw": "往山腳",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市蘆竹區",
+      "address": "八德一路與八德二路口",
+      "lat_raw": "25.064642",
+      "lon_raw": "121.339",
+      "direction_raw": "往蘆竹方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大園區",
+      "address": "西濱路二段與民生路口",
+      "lat_raw": "25.084124",
+      "lon_raw": "121.18129",
+      "direction_raw": "西濱路二段上往觀音方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大園區",
+      "address": "和平西路一段447號前",
+      "lat_raw": "25.04613",
+      "lon_raw": "121.18615",
+      "direction_raw": "往大園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大園區",
+      "address": "中正東路與橫湳路口",
+      "lat_raw": "25.059599",
+      "lon_raw": "121.21008",
+      "direction_raw": "往國道二號方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市大園區",
+      "address": "大海里1鄰7號（桃5線4.8K）",
+      "lat_raw": "25.055984",
+      "lon_raw": "121.2277",
+      "direction_raw": "往大園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大園區",
+      "address": "台31線近6K處(高鐵北路三段與中正東路二段口)",
+      "lat_raw": "25.0271",
+      "lon_raw": "121.22922",
+      "direction_raw": "往高鐵方向(快、慢車道)",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "大園區",
+      "address": "中正東路二段586號前",
+      "lat_raw": "25.023808",
+      "lon_raw": "121.23075",
+      "direction_raw": "往大園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "萬壽路二段472號前",
+      "lat_raw": "25.001873",
+      "lon_raw": "121.35082",
+      "direction_raw": "往桃園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市龜山區",
+      "address": "振興路829巷口旁",
+      "lat_raw": "25.021631",
+      "lon_raw": "121.362755",
+      "direction_raw": "往體育大學方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "振興路1051之1號前(振興路與西勢湖路口)",
+      "lat_raw": "25.025007",
+      "lon_raw": "121.36954",
+      "direction_raw": "往體育大學方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "復興三路500號對面",
+      "lat_raw": "25.04303",
+      "lon_raw": "121.369965",
+      "direction_raw": "往大埔",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市龜山區",
+      "address": "文化一路與復興二路口",
+      "lat_raw": "25.05708",
+      "lon_raw": "121.37406",
+      "direction_raw": "往龜山方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "振興路1169號前",
+      "lat_raw": "25.029663",
+      "lon_raw": "121.37497",
+      "direction_raw": "往龜山方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "華亞三路近華亞二路前",
+      "lat_raw": "25.0413",
+      "lon_raw": "121.37641",
+      "direction_raw": "往大埔",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "華亞三路近文化二路口",
+      "lat_raw": "25.044956",
+      "lon_raw": "121.37747",
+      "direction_raw": "往長庚",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龜山區",
+      "address": "萬壽路一段161號(中正路與萬壽路一段口)",
+      "lat_raw": "25.018389",
+      "lon_raw": "121.407135",
+      "direction_raw": "往新莊方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市八德區",
+      "address": "新生路段近龍宮街36巷9弄口",
+      "lat_raw": "24.926731",
+      "lon_raw": "121.25918",
+      "direction_raw": "往平鎮方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市八德區",
+      "address": "中華路龍壽街口署立桃園醫院前",
+      "lat_raw": "24.977488",
+      "lon_raw": "121.26988",
+      "direction_raw": "往桃園方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "中華路544號旁(中華路與永豐口)",
+      "lat_raw": "24.977966",
+      "lon_raw": "121.270676",
+      "direction_raw": "往中壢方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "建德路與長興路口",
+      "lat_raw": "24.930964",
+      "lon_raw": "121.28117",
+      "direction_raw": "長興路上往八德",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "建德路92號前(建德路與豐德路口)",
+      "lat_raw": "24.925838",
+      "lon_raw": "121.28121",
+      "direction_raw": "往興豐路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "介壽路二段1216號對面(介壽路二段與興豐路口)",
+      "lat_raw": "24.930553",
+      "lon_raw": "121.29728",
+      "direction_raw": "往桃園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "介壽路二段陸軍218營站前",
+      "lat_raw": "24.940912",
+      "lon_raw": "121.2975",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市八德區",
+      "address": "興豐路1176號前",
+      "lat_raw": "24.938059",
+      "lon_raw": "121.3079",
+      "direction_raw": "往八德方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "八德區",
+      "address": "和強路127號前",
+      "lat_raw": "24.960634",
+      "lon_raw": "121.318436",
+      "direction_raw": "往桃園",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龍潭區",
+      "address": "福源路256號對面",
+      "lat_raw": "24.825977",
+      "lon_raw": "121.18508",
+      "direction_raw": "往龍潭",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市龍潭區",
+      "address": "聖亭路236號春源鋼鐵旁",
+      "lat_raw": "24.870478",
+      "lon_raw": "121.204506",
+      "direction_raw": "往龍潭方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龍潭區",
+      "address": "中正路三林段330號",
+      "lat_raw": "24.849716",
+      "lon_raw": "121.22926",
+      "direction_raw": "往市區",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龍潭區",
+      "address": "龍源路大平段290號",
+      "lat_raw": "24.826025",
+      "lon_raw": "121.238655",
+      "direction_raw": "往大溪",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "龍潭區",
+      "address": "中正路三坑下坡路段",
+      "lat_raw": "24.837442",
+      "lon_raw": "121.24607",
+      "direction_raw": "往石門水庫",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市龍潭區",
+      "address": "上坪1-2號前",
+      "lat_raw": "24.825394",
+      "lon_raw": "121.24745",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市龍潭區",
+      "address": "中興路九龍段104號前",
+      "lat_raw": "24.880243",
+      "lon_raw": "121.248314",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "平鎮區",
+      "address": "民族路雙連一段168號前",
+      "lat_raw": "24.958342",
+      "lon_raw": "121.18032",
+      "direction_raw": "往新屋",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市平鎮區",
+      "address": "中興路平鎮段305號前",
+      "lat_raw": "24.903605",
+      "lon_raw": "121.19139",
+      "direction_raw": "往埔心方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市平鎮區",
+      "address": "中興路與南豐路口",
+      "lat_raw": "24.898373",
+      "lon_raw": "121.193665",
+      "direction_raw": "往埔心方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "平鎮區",
+      "address": "南平路二段與南平路二段333巷口旁",
+      "lat_raw": "24.920986",
+      "lon_raw": "121.19631",
+      "direction_raw": "往中豐路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "平鎮區",
+      "address": "中豐路山頂段531號前",
+      "lat_raw": "24.893105",
+      "lon_raw": "121.21205",
+      "direction_raw": "往龍潭",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市平鎮區",
+      "address": "中豐路一段166號前",
+      "lat_raw": "24.928421",
+      "lon_raw": "121.213455",
+      "direction_raw": "往龍潭方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市平鎮區",
+      "address": "金陵路四段409號前約80公尺處",
+      "lat_raw": "24.91479",
+      "lon_raw": "121.23118",
+      "direction_raw": "往環南路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "平鎮區",
+      "address": "金陵路五段96號",
+      "lat_raw": "24.90953",
+      "lon_raw": "121.2313",
+      "direction_raw": "往台66快速道路方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市平鎮區",
+      "address": "快速路一段與986巷口(台66線快速道路24k+160下方)",
+      "lat_raw": "24.903872",
+      "lon_raw": "121.23328",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "新屋區",
+      "address": "西濱路永安段與中山西路三段路口",
+      "lat_raw": "24.987894",
+      "lon_raw": "121.02092",
+      "direction_raw": "西濱路上往新豐方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市新屋區",
+      "address": "中山西路三段62號前",
+      "lat_raw": "24.987537",
+      "lon_raw": "121.04484",
+      "direction_raw": "往永安漁港方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "新屋區",
+      "address": "中山東路一段458號前",
+      "lat_raw": "24.972265",
+      "lon_raw": "121.12517",
+      "direction_raw": "往中壢方向",
+      "speed_limit_raw": "50",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "觀音區",
+      "address": "中山路一段1399號旁",
+      "lat_raw": "25.024027",
+      "lon_raw": "121.11509",
+      "direction_raw": "往觀音方向",
+      "speed_limit_raw": "60",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    },
+    {
+      "reasons": [
+        "unparseable_direction"
+      ],
+      "city": "桃園市",
+      "region": "桃園市復興區",
+      "address": "台七線羅浮82號前",
+      "lat_raw": "24.79405",
+      "lon_raw": "121.36436",
+      "direction_raw": "往大溪方向",
+      "speed_limit_raw": "40",
+      "source": {
+        "source_id": "moi-npa-7320",
+        "dataset_id": 7320,
+        "source_name": "內政部警政署 測速執法設置點",
+        "source_url": "https://data.gov.tw/dataset/7320",
+        "source_date": "2027-01-01",
+        "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)"
+      }
+    }
+  ]
+}

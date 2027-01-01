@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {
+      "id": "moi-npa-7320",
+      "name": "內政部警政署 測速執法設置點",
+      "dataset_id": 7320,
+      "metadata_url": "https://data.gov.tw/api/v2/rest/dataset/7320",
+      "portal_url": "https://data.gov.tw/dataset/7320",
+      "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)",
+      "license_url": "https://data.gov.tw/license",
+      "adapter": "moi_7320_csv",
+      "enabled": true,
+      "required": true
+    },
+    {
+      "id": "hpb-13940",
+      "name": "國道公路警察局 國道公路固定式測速照相地點",
+      "dataset_id": 13940,
+      "metadata_url": "https://data.gov.tw/api/v2/rest/dataset/13940",
+      "portal_url": "https://data.gov.tw/dataset/13940",
+      "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)",
+      "license_url": "https://data.gov.tw/license",
+      "adapter": "hpb_13940_zip_csv",
+      "enabled": true,
+      "required": false,
+      "notes": "若上游 TGOS 對自動化下載回傳 403，管線會記錄來源狀態並以 7320 內含之國道公路警察局 169 筆官方點位作為基準；亦可透過 --local-source hpb-13940=<path> 匯入手動下載之官方檔案。"
+    }
+  ],
+  "attribution": {
+    "government_data": {
+      "name": "政府資料開放平臺 (data.gov.tw) — 內政部警政署、國道公路警察局及各縣市警察局",
+      "license": "政府資料開放授權條款-第1版 (OGDL-Taiwan-1.0)",
+      "url": "https://data.gov.tw/license"
+    },
+    "map_data": {
+      "name": "OpenStreetMap contributors",
+      "license": "Open Database License (ODbL 1.0)",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  }
+}

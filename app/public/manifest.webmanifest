@@ -1,0 +1,16 @@
+{
+  "name": "台灣行車安全提醒＋露營車隊定位",
+  "short_name": "車隊安全提醒",
+  "description": "台灣官方測速執法安全提醒與朋友露營車隊即時定位（無追蹤、純記憶體轉發）",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
