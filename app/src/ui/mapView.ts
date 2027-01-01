@@ -28,12 +28,17 @@ export class ConvoyMapView {
   private tileErrorCount = 0;
   private tileFailureNotified = false;
   private simulatedOffline = false;
+  private autoFollow = true;
+  private lastSelfFix: GpsFix | null = null;
+  private onFollowChange?: (following: boolean) => void;
 
   constructor(
     private readonly container: HTMLElement,
     private readonly config: MapConfig,
-    private readonly onTileStatusChange: (offline: boolean, message?: string) => void
+    private readonly onTileStatusChange: (offline: boolean, message?: string) => void,
+    onFollowChange?: (following: boolean) => void
   ) {
+    this.onFollowChange = onFollowChange;
     this.initMap(config.tileUrl);
   }
 
@@ -80,6 +85,13 @@ export class ConvoyMapView {
       }),
       "bottom-left"
     );
+
+    map.on("dragstart", () => {
+      if (this.autoFollow) {
+        this.autoFollow = false;
+        this.onFollowChange?.(false);
+      }
+    });
 
     map.on("load", () => {
       this.ensureCameraLayer();
@@ -190,7 +202,8 @@ export class ConvoyMapView {
     });
   }
 
-  updateSelfLocation(fix: GpsFix, follow: boolean = true): void {
+  updateSelfLocation(fix: GpsFix, follow?: boolean): void {
+    this.lastSelfFix = fix;
     if (!this.map) return;
     if (!this.selfMarker) {
       const el = document.createElement("div");
@@ -204,16 +217,31 @@ export class ConvoyMapView {
     }
     if (fix.heading !== null) {
       const el = this.selfMarker.getElement();
-      el.style.transform += "";
       el.textContent = "▲";
       this.selfMarker.setRotation(fix.heading);
     }
-    if (follow) {
+    const shouldFollow = follow ?? this.autoFollow;
+    if (shouldFollow) {
       this.map.easeTo({
         center: [fix.lon, fix.lat],
         zoom: Math.max(this.map.getZoom(), 14),
         duration: 450,
       });
+    }
+  }
+
+  recenterOnSelf(): void {
+    this.autoFollow = true;
+    this.onFollowChange?.(true);
+    if (this.lastSelfFix) {
+      this.map?.flyTo({
+        center: [this.lastSelfFix.lon, this.lastSelfFix.lat],
+        zoom: Math.max(this.map.getZoom(), 14),
+        duration: 450,
+      });
+    } else {
+      // Show whole Taiwan overview if no GPS fix yet
+      this.map?.flyTo({ center: [120.97, 23.97], zoom: 7.4, duration: 500 });
     }
   }
 

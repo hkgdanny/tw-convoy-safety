@@ -95,15 +95,22 @@ export class AppController {
   async mount(): Promise<void> {
     this.renderShell();
     const mapEl = this.el<HTMLElement>("#map");
-    this.mapView = new ConvoyMapView(mapEl, resolveMapConfig(), (offline, message) => {
-      const banner = this.el<HTMLElement>("#tile-offline-banner");
-      if (offline) {
-        banner.textContent = message || "地圖圖磚離線 — 本機測速資料仍照常運作";
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
+    this.mapView = new ConvoyMapView(
+      mapEl,
+      resolveMapConfig(),
+      (offline, message) => {
+        const banner = this.el<HTMLElement>("#tile-offline-banner");
+        if (offline) {
+          banner.textContent = message || "地圖圖磚離線 — 本機測速資料仍照常運作";
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      },
+      (following) => {
+        this.el("#btn-recenter").classList.toggle("active", following);
       }
-    });
+    );
 
     this.bindEvents();
     this.applyInviteLinkFromUrl();
@@ -148,7 +155,7 @@ export class AppController {
                 </div>
                 <div id="hud-limit" class="limit-sign empty">速限</div>
               </div>
-              <div class="hud-card" style="max-width: 280px; font-size: 12px;">
+              <div class="hud-card corridor-card">
                 <div id="hud-corridor-status" style="color: #94a3b8;">前方走廊待命中（距離 ≤1150m｜橫偏 ≤40m｜航向差 ≤40°）</div>
                 <div id="hud-sim-label" style="color: #38bdf8; margin-top: 4px;" class="hidden"></div>
               </div>
@@ -160,16 +167,35 @@ export class AppController {
             <div id="tile-offline-banner" class="alert-banner tile-offline hidden"></div>
           </div>
 
+          <div class="map-float-tools">
+            <button id="btn-recenter" class="fab-btn active" title="回到我的位置／全台總覽">🎯</button>
+          </div>
+
           <div class="start-bar">
             <button id="btn-start-driving" class="btn btn-primary">🚗 開始駕駛／啟用提醒</button>
             <button id="btn-voice-toggle" class="btn">🔊 語音：開</button>
-            <button id="btn-sim-route" class="btn">🧪 模擬國道1號路線</button>
-            <button id="btn-sim-offline" class="btn">📡 模擬圖磚斷線</button>
+            <button id="btn-open-drawer" class="btn mobile-only">🏕️ 車隊／測試</button>
+            <button id="btn-sim-route" class="btn desktop-sim-btn">🧪 模擬國道1號路線</button>
+            <button id="btn-sim-offline" class="btn desktop-sim-btn">📡 模擬圖磚斷線</button>
           </div>
         </main>
 
-        <aside class="side-panel">
+        <aside id="side-drawer" class="side-panel">
+          <div class="drawer-header">
+            <strong style="color: var(--accent);">🏕️ 車隊定位與測試工具</strong>
+            <button id="btn-close-drawer" class="btn btn-sm">🗺️ 收起看地圖</button>
+          </div>
+
           <div id="toast-box" class="toast hidden"></div>
+
+          <!-- Mobile Demo / Fault Test Tools (kept out of driving map view on phone) -->
+          <section class="card mobile-only" style="flex-direction: column; align-items: stretch;">
+            <h3>🧪 模擬測試工具</h3>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-sim-route-mobile" class="btn btn-sm" style="flex:1;">🧪 模擬國道1號路線</button>
+              <button id="btn-sim-offline-mobile" class="btn btn-sm" style="flex:1;">📡 模擬圖磚斷線</button>
+            </div>
+          </section>
 
           <!-- Join / Create Room Card -->
           <section id="convoy-join-card" class="card">
@@ -251,6 +277,17 @@ export class AppController {
     this.el("#btn-voice-toggle").addEventListener("click", () => this.toggleVoice());
     this.el("#btn-sim-route").addEventListener("click", () => this.toggleSimulation());
     this.el("#btn-sim-offline").addEventListener("click", () => this.toggleSimulatedOffline());
+    this.el("#btn-sim-route-mobile").addEventListener("click", () => {
+      this.toggleSimulation();
+      this.setDrawerOpen(false);
+    });
+    this.el("#btn-sim-offline-mobile").addEventListener("click", () => {
+      this.toggleSimulatedOffline();
+      this.setDrawerOpen(false);
+    });
+    this.el("#btn-recenter").addEventListener("click", () => this.mapView.recenterOnSelf());
+    this.el("#btn-open-drawer").addEventListener("click", () => this.setDrawerOpen(true));
+    this.el("#btn-close-drawer").addEventListener("click", () => this.setDrawerOpen(false));
 
     this.el("#btn-create-room").addEventListener("click", () => this.handleCreateRoom());
     this.el("#btn-join-room").addEventListener("click", () => this.handleJoinRoom());
@@ -282,8 +319,13 @@ export class AppController {
     const room = params.get("room");
     if (room && /^\d{6}$/.test(room)) {
       this.el<HTMLInputElement>("#input-room-code").value = room;
+      this.setDrawerOpen(true);
       this.showToast(`已透過邀請連結填入房間碼 ${room}，請輸入暱稱並勾選同意後加入`);
     }
+  }
+
+  private setDrawerOpen(open: boolean): void {
+    this.el("#side-drawer").classList.toggle("drawer-open", open);
   }
 
   private async loadCameraDataset(): Promise<void> {
@@ -381,11 +423,13 @@ export class AppController {
 
   private toggleSimulation(): void {
     const btn = this.el("#btn-sim-route");
+    const btnMob = this.el("#btn-sim-route-mobile");
     const simLabel = this.el("#hud-sim-label");
     if (this.simulator.isRunning()) {
       this.simulator.stop();
       this.includeDemoOffCorridor = false;
       btn.textContent = "🧪 模擬國道1號路線";
+      btnMob.textContent = "🧪 模擬國道1號路線";
       simLabel.classList.add("hidden");
       this.applyDrivingSafetyLock(0);
       return;
@@ -394,6 +438,7 @@ export class AppController {
     this.includeDemoOffCorridor = true;
     this.alertEngine.reset();
     btn.textContent = "⏹️ 停止模擬路線";
+    btnMob.textContent = "⏹️ 停止模擬路線";
     simLabel.classList.remove("hidden");
     this.simulator.start((fix, label) => {
       simLabel.textContent = `🧪 模擬中：${label}`;
@@ -403,14 +448,15 @@ export class AppController {
 
   private toggleSimulatedOffline(): void {
     this.simulatedOutage = !this.simulatedOutage;
-    const btn = this.el("#btn-sim-offline");
-    btn.textContent = this.simulatedOutage ? "📡 恢復線上圖磚" : "📡 模擬圖磚斷線";
+    const label = this.simulatedOutage ? "📡 恢復線上圖磚" : "📡 模擬圖磚斷線";
+    this.el("#btn-sim-offline").textContent = label;
+    this.el("#btn-sim-offline-mobile").textContent = label;
     this.mapView.setSimulatedTileOutage(this.simulatedOutage);
   }
 
   private handleGpsFix(fix: GpsFix): void {
     this.lastFix = fix;
-    this.mapView.updateSelfLocation(fix, true);
+    this.mapView.updateSelfLocation(fix);
 
     // Update speed & heading HUD
     this.el("#hud-speed").textContent = String(Math.round(fix.speedKmh));
