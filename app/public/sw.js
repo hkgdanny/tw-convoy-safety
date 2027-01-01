@@ -4,7 +4,7 @@
  *    (bounded to MAX_TILE_ENTRIES to prevent bloating storage and reduce flicker in tunnels).
  */
 
-const SHELL_CACHE = "tw-convoy-shell-v1";
+const SHELL_CACHE = "tw-convoy-shell-v2";
 const DATA_CACHE = "tw-convoy-data-v1";
 const TILE_CACHE = "tw-convoy-tiles-lru-v1";
 const MAX_TILE_ENTRIES = 180;
