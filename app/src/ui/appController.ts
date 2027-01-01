@@ -212,6 +212,7 @@ export class AppController {
 
             <div id="alert-banner" class="alert-banner hidden"></div>
             <div id="ptt-playing-banner" class="alert-banner tile-offline hidden"></div>
+            <div id="roster-strip" class="roster-strip hidden"></div>
             <div id="section-banner" class="alert-banner hidden" style="border-color: #a855f7; background: rgba(88, 28, 135, 0.94);"></div>
             <div id="safety-lock-banner" class="alert-banner safety-lock hidden"></div>
             <div id="tile-offline-banner" class="alert-banner tile-offline hidden"></div>
@@ -301,7 +302,7 @@ export class AppController {
               <button class="btn preset-btn" data-preset="arrived">🏕️ 已到達</button>
             </div>
 
-            <div style="margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 700;">隊友即時狀態</div>
+            <div id="members-list-heading" style="margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 700;">👥 隊友即時狀態</div>
             <div id="members-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
 
             <div style="margin-top: 6px; font-size: 12px; color: var(--accent); font-weight: 700;">目的地／集合點／服務區</div>
@@ -348,6 +349,8 @@ export class AppController {
     this.el("#btn-recenter").addEventListener("click", () => this.mapView.recenterOnSelf());
     this.el("#btn-open-drawer").addEventListener("click", () => this.setDrawerOpen(true));
     this.el("#btn-close-drawer").addEventListener("click", () => this.setDrawerOpen(false));
+    this.el("#pill-sharing").style.cursor = "pointer";
+    this.el("#pill-sharing").addEventListener("click", () => this.setDrawerOpen(true));
     this.el("#btn-ptt-mute").addEventListener("click", () => this.togglePttReceive());
     this.bindPttButton(this.el("#btn-ptt-hud"));
     this.bindPttButton(this.el("#btn-ptt-drawer"));
@@ -767,6 +770,7 @@ export class AppController {
       joinCard.classList.remove("hidden");
       activeCard.classList.add("hidden");
       topSharePill.classList.add("hidden");
+      this.el("#roster-strip").classList.add("hidden");
       hudPttBtn.textContent = "🎙️ 按住對講";
       return;
     }
@@ -774,6 +778,7 @@ export class AppController {
     joinCard.classList.add("hidden");
     activeCard.classList.remove("hidden");
     topSharePill.classList.remove("hidden");
+    this.el("#roster-strip").classList.remove("hidden");
     hudPttBtn.textContent = "🎙️ 按住對講";
 
     const room = this.currentRoom;
@@ -791,16 +796,17 @@ export class AppController {
     const shareBadge = this.el("#active-share-badge");
     const toggleBtn = this.el("#btn-toggle-share");
 
+    const memberCount = room.members.length;
     if (isSharing) {
       shareBadge.textContent = "🟢 位置分享中";
       shareBadge.className = "pill ok";
-      topSharePill.textContent = `🟢 房間 ${room.roomCode} 分享中`;
+      topSharePill.textContent = `🟢 車隊 ${memberCount} 人`;
       topSharePill.className = "pill ok";
       toggleBtn.textContent = "⏸️ 暫停分享";
     } else {
       shareBadge.textContent = "⏸️ 已暫停分享";
       shareBadge.className = "pill warn";
-      topSharePill.textContent = `⏸️ 房間 ${room.roomCode} 已暫停`;
+      topSharePill.textContent = `⏸️ 車隊 ${memberCount} 人（暫停）`;
       topSharePill.className = "pill warn";
       toggleBtn.textContent = "▶️ 恢復分享";
     }
@@ -812,12 +818,40 @@ export class AppController {
   private renderMembersList(): void {
     if (!this.currentRoom) return;
     const container = this.el("#members-list");
+    const rosterStrip = this.el("#roster-strip");
     const room = this.currentRoom;
+    this.el("#members-list-heading").textContent = `👥 隊友即時狀態（共 ${room.members.length} 人）`;
     const targetWp =
       room.waypoints.find((w) => w.kind === "destination") ??
       room.waypoints.find((w) => w.kind === "meetup") ??
       room.waypoints[0] ??
       null;
+
+    // Render live floating member chips directly on top of the map (tap to fly to friend!)
+    rosterStrip.innerHTML = room.members
+      .map((m) => {
+        const isSelf = m.deviceId === this.convoyClient.getDeviceId();
+        const dot = m.arrived ? "✅" : m.sharing ? "🟢" : "⏸️";
+        const spd =
+          m.sharing && m.location?.speedKmh !== null && m.location?.speedKmh !== undefined
+            ? ` ${Math.round(m.location.speedKmh)}km/h`
+            : "";
+        return `<button class="roster-chip ${m.sharing ? "" : "paused"}" data-locate-member="${m.deviceId}">${dot} ${m.nickname}${isSelf ? "(我)" : ""}${spd}</button>`;
+      })
+      .join("");
+
+    rosterStrip.querySelectorAll<HTMLButtonElement>("[data-locate-member]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = room.members.find((u) => u.deviceId === btn.dataset.locateMember);
+        if (!target) return;
+        if (target.sharing && target.location) {
+          this.mapView.flyTo(target.location.lat, target.location.lon, 14.5);
+          this.showToast(`📍 已將地圖移動到 ${target.nickname} 的位置`);
+        } else {
+          this.showToast(`ℹ️ ${target.nickname} 目前尚未開啟定位或已暫停分享`);
+        }
+      });
+    });
 
     container.innerHTML = room.members
       .map((m) => {

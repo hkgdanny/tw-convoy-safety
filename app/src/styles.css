@@ -214,6 +214,40 @@ body,
   align-self: flex-start;
 }
 
+.roster-strip {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  scrollbar-width: none;
+}
+
+.roster-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.roster-chip {
+  appearance: none;
+  flex-shrink: 0;
+  border: 1px solid #38bdf8;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f1f5f9;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.roster-chip.paused {
+  border-color: var(--warn);
+  color: #fde68a;
+}
+
 @keyframes pulse {
   from {
     transform: scale(1);
